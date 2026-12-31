@@ -45,8 +45,8 @@ def check_character_atlas(character, char_data):
             width, height = atlas_image.size
             if atlas_image.mode != "RGBA":
                 ERRORS.append(f"{character} atlas must use RGBA transparency, got {atlas_image.mode}.")
-        if width != 2048 or height != 5120:
-            ERRORS.append(f"{character} atlas must be 2048x5120 (32 frames in a 4x8 grid), got {width}x{height}.")
+        if width != 3584 or height != 3840:
+            ERRORS.append(f"{character} atlas must be 3584x3840 (42 slots in a 7x6 grid), got {width}x{height}.")
 
         root = ET.parse(xml_path).getroot()
         nodes = root.findall("SubTexture")
@@ -59,9 +59,10 @@ def check_character_atlas(character, char_data):
                     ERRORS.append(f"{character} frame {node.attrib.get('name')} has invalid bounds.")
             except (KeyError, ValueError):
                 ERRORS.append(f"{character} frame {node.attrib.get('name')} has invalid Sparrow coordinates.")
-        expected = {f"idle{i:04d}" for i in range(8)}
-        for direction in DIRECTIONS:
-            expected.update(f"{direction}{i:04d}" for i in range(6))
+        counts = ({"idle": 12, "singLEFT": 6, "singDOWN": 6, "singUP": 8, "singRIGHT": 8}
+                  if character == "nova" else
+                  {"idle": 8, "singLEFT": 6, "singDOWN": 12, "singUP": 8, "singRIGHT": 8})
+        expected = {f"{prefix}{i:04d}" for prefix, count in counts.items() for i in range(count)}
         if actual != expected:
             missing = sorted(expected - actual)
             extra = sorted(actual - expected)
