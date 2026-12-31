@@ -160,6 +160,50 @@ def check_song():
         if not event_times["normal"].issubset(event_times["hard"]):
             ERRORS.append("Hard chart must retain every Normal timing.")
 
+    # Validate every additional song registered by this level (charts are
+    # generated earlier in the workflow, before this structural check).
+    for song_id in level.get("songs", []):
+        if song_id == "midnight-fuse":
+            continue
+        extra_dir = MOD / "data/songs" / song_id
+        extra_meta = load_json(extra_dir / f"{song_id}-metadata.json")
+        extra_chart = load_json(extra_dir / f"{song_id}-chart.json")
+        if not extra_meta or not extra_chart:
+            ERRORS.append(f"Registered song '{song_id}' is missing metadata or chart data.")
+            continue
+        if extra_meta.get("version") != "2.2.4" or extra_chart.get("version") != "2.0.0":
+            ERRORS.append(f"Registered song '{song_id}' has incompatible V-Slice data versions.")
+        if extra_meta.get("playData", {}).get("stage") != "midnight-fuse-stage":
+            ERRORS.append(f"Registered song '{song_id}' must use the Midnight Fuse stage.")
+        extra_times = {}
+        for difficulty in ("easy", "normal", "hard"):
+            notes = extra_chart.get("notes", {}).get(difficulty)
+            if not isinstance(notes, list) or not notes:
+                ERRORS.append(f"Registered song '{song_id}' is missing {difficulty} notes.")
+                continue
+            grouped = {}
+            previous = -1
+            for note in notes:
+                if not isinstance(note.get("t"), (int, float)) or note["t"] < previous:
+                    ERRORS.append(f"{song_id} {difficulty} timestamps are not sorted.")
+                    break
+                previous = note["t"]
+                lane = note.get("d")
+                if lane not in range(8):
+                    ERRORS.append(f"{song_id} {difficulty} has an invalid lane.")
+                    break
+                grouped.setdefault(note["t"], set()).add(lane)
+            extra_times[difficulty] = set(grouped)
+            if any(len(lanes) != 2 or not any(x < 4 for x in lanes) or not any(x >= 4 for x in lanes)
+                   for lanes in grouped.values()):
+                ERRORS.append(f"{song_id} {difficulty} is not synchronized across Nova and Fizzgig.")
+            print(f"OK chart {song_id}/{difficulty}: {len(notes)} notes")
+        if all(name in extra_times for name in ("easy", "normal", "hard")):
+            if not extra_times["easy"].issubset(extra_times["normal"]):
+                ERRORS.append(f"{song_id} Normal must retain every Easy timing.")
+            if not extra_times["normal"].issubset(extra_times["hard"]):
+                ERRORS.append(f"{song_id} Hard must retain every Normal timing.")
+
 
 def main():
     (ROOT / "data").mkdir(exist_ok=True)
