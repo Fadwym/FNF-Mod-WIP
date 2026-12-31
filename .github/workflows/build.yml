@@ -35,11 +35,27 @@ jobs:
           mkdir -p dist
           cd mods
           zip -r ../dist/midnight-fuse.zip midnight-fuse
+      - name: Build Chart Editor playtest file
+        run: |
+          mkdir -p dist/fnfc
+          cp mods/midnight-fuse/data/songs/midnight-fuse/midnight-fuse-metadata.json dist/fnfc/midnight-fuse-metadata.json
+          cp mods/midnight-fuse/data/songs/midnight-fuse/midnight-fuse-chart.json dist/fnfc/midnight-fuse-chart.json
+          cp mods/midnight-fuse/songs/midnight-fuse/Inst.ogg dist/fnfc/Inst.ogg
+          printf '{\n  "version": "1.0.0",\n  "songId": "midnight-fuse"\n}\n' > dist/fnfc/manifest.json
+          test -s dist/fnfc/manifest.json
+          (cd dist/fnfc && zip -q -r ../midnight-fuse-chart.fnfc .)
       - name: Upload installable mod folder archive
         uses: actions/upload-artifact@v4
         with:
           name: midnight-fuse-mod-${{ github.sha }}
           path: dist/midnight-fuse.zip
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Chart Editor playtest file
+        uses: actions/upload-artifact@v4
+        with:
+          name: midnight-fuse-chart-fnfc-${{ github.sha }}
+          path: dist/midnight-fuse-chart.fnfc
           if-no-files-found: error
           retention-days: 30
       - name: Upload source snapshot
