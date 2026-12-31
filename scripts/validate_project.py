@@ -27,8 +27,9 @@ def check_song():
     meta_path = MOD / "data/songs/midnight-fuse/midnight-fuse-metadata.json"
     chart_path = MOD / "data/songs/midnight-fuse/midnight-fuse-chart.json"
     level_path = MOD / "data/levels/midnight-fuse.json"
-    meta, chart, level = load_json(meta_path), load_json(chart_path), load_json(level_path)
-    if not all((meta, chart, level)):
+    stage_path = MOD / "data/stages/midnight-fuse-stage.json"
+    meta, chart, level, stage = load_json(meta_path), load_json(chart_path), load_json(level_path), load_json(stage_path)
+    if not all((meta, chart, level, stage)):
         return
 
     if meta.get("version") != "2.2.4":
@@ -37,6 +38,13 @@ def check_song():
         ERRORS.append("Song chart version must match V-Slice 2.0.0.")
     if "midnight-fuse" not in level.get("songs", []):
         ERRORS.append("Midnight Fuse level must register the midnight-fuse song.")
+    if meta.get("playData", {}).get("stage") != "midnight-fuse-stage":
+        ERRORS.append("Midnight Fuse song must reference its custom stage.")
+    if stage.get("version") != "1.0.2" or not stage.get("props"):
+        ERRORS.append("Midnight Fuse stage must use stage data 1.0.2 and contain props.")
+    for character in ("bf", "dad", "gf"):
+        if character not in stage.get("characters", {}):
+            ERRORS.append(f"Midnight Fuse stage is missing {character} positioning data.")
     for difficulty in ("easy", "normal", "hard"):
         notes = chart.get("notes", {}).get(difficulty)
         if not isinstance(notes, list) or not notes:
