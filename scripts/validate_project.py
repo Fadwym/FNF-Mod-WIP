@@ -159,6 +159,7 @@ def main():
         ROOT / "scripts/generate_instrumental.py",
         ROOT / "scripts/generate_vocals.py",
         ROOT / "scripts/generate_character_atlases.py",
+        ROOT / "scripts/generate_health_icons.py",
         ROOT / "5a820dd2-eb90-4996-b182-971aee1efe38.png",
         MOD / "data/characters/nova.json",
         MOD / "data/characters/fizzgig.json",
@@ -169,7 +170,7 @@ def main():
     if ERRORS:
         print("\\n".join(f"ERROR: {e}" for e in ERRORS), file=sys.stderr)
         return 1
-    print("Midnight Fuse V-Slice project checks passed.")
+    print("Midnight Fuse structural checks passed (not an in-game runtime test).")
     return 0
 
 
