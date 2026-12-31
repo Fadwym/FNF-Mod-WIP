@@ -1,0 +1,55 @@
+name: Import Midnight Fuse animation source sheets
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-animation-sheets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download original sheets from Example
+        run: |
+          set -euo pipefail
+          mkdir -p assets/animation-source/nova assets/animation-source/fizzgig assets/animation-source/other
+          base="https://raw.githubusercontent.com/Fadwym/Example/main/midnight-fuse-sheets"
+          files=(
+            "nova/idle_grid.png"
+            "nova/idle_grid_v2.png"
+            "nova/idle_grid_v3.png"
+            "nova/singLEFT.png"
+            "nova/singDOWN.png"
+            "nova/singUP.png"
+            "nova/singRIGHT.png"
+            "fizzgig/idle_grid.png"
+            "fizzgig/singLEFT.png"
+            "fizzgig/singDOWN.png"
+            "fizzgig/singUP.png"
+            "fizzgig/singRIGHT.png"
+            "fizzgig/singRIGHT_v2.png"
+            "other/sheet_00.png"
+            "other/sheet_01.png"
+            "other/sheet_04.png"
+          )
+          for file in "${files[@]}"; do
+            curl --fail --location --retry 3 "$base/$file" --output "assets/animation-source/$file"
+          done
+          curl --fail --location --retry 3 "$base/REVIEW.md" --output assets/animation-source/REVIEW.md
+          find assets/animation-source -type f -printf '%p %s bytes\n' | sort
+
+      - name: Commit source sheets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/animation-source/
+          git commit -m "Add Nova and Fizzgig animation source sheets"
+          git push
