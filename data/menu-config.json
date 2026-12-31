@@ -1,6 +1,9 @@
 {
   "schemaVersion": 1,
   "project": "Midnight Fuse",
+  "modVersion": "Alpha 1.0",
+  "releaseTrack": "alpha",
+  "releaseScope": "first complete menu and presentation milestone",
   "visualIdentity": {
     "charactersLocked": [
       "Nova",
