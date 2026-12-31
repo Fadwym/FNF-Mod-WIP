@@ -2,14 +2,22 @@
 
 This project targets the official Friday Night Funkin' V-Slice mod format.
 
-## Character production stages
+## Approved character source
 
-1. **Design lock** — use the approved root-level reference sheet `5a820dd2-eb90-4996-b182-971aee1efe38.png`.
-2. **Pose sheet** — draw neutral/idle plus LEFT, DOWN, UP and RIGHT singing poses. Check silhouette and readability at gameplay size.
-3. **Frame animation** — build multiple frames for idle/dance and each singing direction; add hold/release timing where needed.
-4. **Atlas export** — pack transparent PNG frames and matching Sparrow XML.
-5. **Character definition** — author V-Slice character JSON with animation names, frame prefixes, offsets, camera offsets, scale and dance behaviour.
-6. **In-game verification** — test alignment, animation switching, note ownership and camera framing in the target game build.
+Use only the approved root-level reference sheet:
+
+`5a820dd2-eb90-4996-b182-971aee1efe38.png`
+
+Keep Nova and Fizzgig's identities, colors, silhouettes, accessories, and costume details consistent with that source. Do not substitute unrelated artwork or redraw them from memory.
+
+## Required final animation workflow
+
+1. **Design lock** — preserve the approved character designs.
+2. **Pose sheet** — create independently drawn neutral/idle plus LEFT, DOWN, UP, and RIGHT singing poses for each character.
+3. **Frame animation** — draw multiple frames for idle/dance and each singing direction, including anticipation, held pose, and recovery where appropriate.
+4. **Atlas export** — pack transparent PNG frames and matching Sparrow XML with consistent pivots.
+5. **Character definition** — author V-Slice character JSON with animation names, frame prefixes, offsets, camera offsets, scale, and dance behaviour.
+6. **In-game verification** — test alignment, animation switching, note ownership, and camera framing in the target game build.
 
 ## Asset rules
 
@@ -20,8 +28,8 @@ This project targets the official Friday Night Funkin' V-Slice mod format.
 - Store original art sources separately from generated atlases.
 - Use only assets permitted for this project; record credits and attribution in `CREDITS.md`.
 
-## Current state
+## Honest current status
 
-The approved source is one flattened illustration. The generator creates 32 atlas frames per character: an eight-frame idle loop and six frames for each singing direction. Frames use smooth spatial mesh deformation so the character bends and settles instead of simply rotating or scaling as one complete cutout.
+The approved source is one flattened illustration. The current generator produces a **procedural placeholder atlas** by spatially deforming that cutout. It does not create genuine new drawings, independently articulate limbs, or invent unseen expressions. It must not be described as finished hand-drawn animation.
 
-This is still procedural animation, not hand-drawn character posing: it cannot independently articulate hidden limbs or invent unseen expressions. The next art pass should replace these procedural poses with dedicated layered drawings while preserving animation prefixes and pivots.
+The atlas remains useful as a temporary integration test for Sparrow loading and animation-prefix wiring. The final art pass still requires actual layered artwork or separately drawn poses. The validator checks the generated atlas dimensions, all 32 frame names, and that every JSON animation prefix exists.
