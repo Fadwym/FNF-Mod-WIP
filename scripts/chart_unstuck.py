@@ -75,66 +75,85 @@ def analyse_vocals(audio_path):
     if not len(audio) or duration < 2:
         raise SystemExit(f"{audio_path.name} is empty or too short.")
 
-    # Harmonic/percussive separation reduces drum transients before pitch/VAD.
+    # Keep harmonic energy and use pitch confidence as a voice-likelihood gate.
     harmonic, _ = librosa.effects.hpss(audio)
-    f0, voiced, probability = librosa.pyin(
-        harmonic, fmin=115, fmax=1050, sr=SR, frame_length=FRAME,
+    _, voiced, probability = librosa.pyin(
+        harmonic, fmin=90, fmax=1250, sr=SR, frame_length=FRAME,
         hop_length=HOP, fill_na=np.nan
     )
     voiced = np.asarray(voiced, dtype=bool)
     probability = np.nan_to_num(np.asarray(probability), nan=0.0)
     rms = librosa.feature.rms(y=harmonic, frame_length=FRAME, hop_length=HOP)[0]
-    usable = voiced & (probability >= 0.48)
+    usable = voiced & (probability >= 0.22)
     if len(rms):
-        usable &= rms >= max(float(np.max(rms)) * 0.018, 0.002)
+        usable &= rms >= max(float(np.max(rms)) * 0.006, 0.0007)
 
-    # Convert voiced frames into syllable-like regions, joining tiny pitch gaps.
     indices = np.flatnonzero(usable)
     if not len(indices):
         raise SystemExit(
-            f"No confident voiced regions found in {audio_path.name}; "
-            "refusing to invent beat-only notes."
+            f"No pitch-supported vocal regions found in {audio_path.name}. "
+            "The audio may need a separated vocal stem."
         )
+
+    # Split long held notes at acoustic onsets, but only keep onsets close to
+    # a pitch-supported region so drums alone do not become chart notes.
+    onset_frames = librosa.onset.onset_detect(
+        y=harmonic, sr=SR, hop_length=HOP, units="frames",
+        backtrack=False, pre_max=3, post_max=3, pre_avg=3, post_avg=3,
+        delta=0.12, wait=4
+    )
+    candidates = []
+    for frame in onset_frames:
+        frame = int(frame)
+        lo, hi = max(0, frame - 3), min(len(usable), frame + 15)
+        if np.any(usable[lo:hi]):
+            candidates.append(frame)
+
+    # Always include the beginning of each sustained voiced run.
     groups = []
-    start = previous = int(indices[0])
+    run_start = previous = int(indices[0])
     for idx in indices[1:]:
         idx = int(idx)
-        if idx - previous > 7:  # ~81 ms gap
-            if previous - start >= 5:
-                groups.append((start, previous))
-            start = idx
+        if idx - previous > 15:  # ~174 ms unvoiced gap
+            if previous - run_start >= 2:
+                groups.append((run_start, previous))
+            run_start = idx
         previous = idx
-    if previous - start >= 5:
-        groups.append((start, previous))
+    if previous - run_start >= 2:
+        groups.append((run_start, previous))
+
+    for first, last in groups:
+        if not any(first - 2 <= c <= last + 2 for c in candidates):
+            candidates.append(first)
+    candidates.sort()
 
     events = []
-    for start, end in groups:
-        start_s = start * HOP / SR
-        end_s = end * HOP / SR
-        if end_s - start_s < 0.075:
-            continue
-        # Classify the stable middle of the voiced region, avoiding consonants.
-        center = int(((start_s + end_s) * 0.5) * SR)
-        half = int(0.055 * SR)
+    for frame in candidates:
+        # Sample a short window after the onset, avoiding the initial consonant.
+        center = int((frame * HOP / SR + 0.055) * SR)
+        half = int(0.060 * SR)
         window = harmonic[max(0, center-half):min(len(harmonic), center+half)]
+        if len(window) < 512:
+            continue
         vowel, lane = classify_vowel(window)
-        timestamp = max(0, int(round(start_s * 1000)))
-        if timestamp < 120:
-            timestamp = 0
+        timestamp = max(0, int(round(frame * HOP * 1000 / SR)))
+        if events and timestamp - events[-1]["t"] < 95:
+            continue
         events.append({"t": timestamp, "lane": lane, "vowel": vowel})
 
-    # Merge detections that belong to the same sustained syllable.
-    merged = []
-    for event in events:
-        if merged and event["t"] - merged[-1]["t"] < 105:
-            continue
-        merged.append(event)
-    if len(merged) < 8:
-        raise SystemExit(
-            f"Only {len(merged)} vocal syllables detected in {audio_path.name}; "
-            "the vocal detector needs review rather than silently charting the beat."
-        )
-    return merged, duration
+    if not events:
+        # Retain one honest candidate per voiced run rather than failing the
+        # whole package or fabricating beat-grid notes.
+        for first, last in groups:
+            frame = (first + last) // 2
+            center = int(frame * HOP / SR * SR)
+            half = int(0.060 * SR)
+            window = harmonic[max(0, center-half):min(len(harmonic), center+half)]
+            vowel, lane = classify_vowel(window)
+            events.append({"t": int(frame * HOP * 1000 / SR),
+                           "lane": lane, "vowel": vowel})
+
+    return events, duration
 
 
 def main():
@@ -161,7 +180,7 @@ def main():
         "scrollSpeed": {"hard": args.scroll_speed},
         "events": [],
         "notes": {"hard": paired_notes(events)},
-        "generatedBy": "Midnight Fuse vocal vowel detector (pYIN + LPC)",
+        "generatedBy": "Midnight Fuse vocal onset/vowel estimator (pYIN + LPC)",
     }
     data_dir.mkdir(parents=True, exist_ok=True)
     chart_path.write_text(json.dumps(chart, indent=2) + "\n", encoding="utf-8")
