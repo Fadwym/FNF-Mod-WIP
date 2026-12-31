@@ -42,7 +42,7 @@ def check_character_atlas(character, char_data):
     try:
         with image_path.open("rb") as image_file:
             header = image_file.read(24)
-        if header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+        if header[:8] != bytes.fromhex("89504e470d0a1a0a"):
             raise ValueError("not a PNG file")
         width, height = struct.unpack(">II", header[16:24])
         if width != 512 or height != 20480:
