@@ -1,0 +1,13 @@
+{
+  "title": "Midnight Fuse",
+  "description": "A rhythm-game mod featuring Nova and Fizzgig. Alpha 1.0: opening presentation and menu experience in development.",
+  "contributors": [
+    {
+      "name": "Fadwym",
+      "role": "Project owner"
+    }
+  ],
+  "api_version": "0.8.7",
+  "mod_version": "1.0.0-alpha.1",
+  "license": "Apache-2.0"
+}
