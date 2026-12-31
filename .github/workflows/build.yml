@@ -44,6 +44,29 @@ jobs:
           printf '{\n  "version": "1.0.0",\n  "songId": "midnight-fuse"\n}\n' > dist/fnfc/manifest.json
           test -s dist/fnfc/manifest.json
           (cd dist/fnfc && zip -q -r ../midnight-fuse-chart.fnfc .)
+      - name: Verify FNFC archive structure
+        run: |
+          python - <<'PY'
+          import json
+          import zipfile
+
+          path = "dist/midnight-fuse-chart.fnfc"
+          with zipfile.ZipFile(path) as archive:
+              names = set(archive.namelist())
+              required = {
+                  "manifest.json",
+                  "midnight-fuse-metadata.json",
+                  "midnight-fuse-chart.json",
+                  "Inst.ogg",
+              }
+              missing = required - names
+              if missing:
+                  raise SystemExit(f"FNFC archive is missing root entries: {sorted(missing)}")
+              manifest = json.loads(archive.read("manifest.json"))
+              if manifest.get("version") != "1.0.0" or manifest.get("songId") != "midnight-fuse":
+                  raise SystemExit(f"Invalid FNFC manifest: {manifest}")
+          print("FNFC archive verified: root manifest, song metadata, chart and instrumental are present.")
+          PY
       - name: Upload installable mod folder archive
         uses: actions/upload-artifact@v4
         with:
