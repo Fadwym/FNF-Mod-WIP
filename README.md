@@ -6,30 +6,28 @@ An in-development Friday Night Funkin' V-Slice community mod.
 
 ## Development status
 
-**Repair build in progress. Do not treat generated packages as a finished Alpha 1.0 release.**
+**Vocal-chart repair in progress. Do not treat generated packages as a finished Alpha 1.0 release.**
 
-Currently present:
-- V-Slice mod metadata, two registered songs in the Week 1 level, chart data, and a custom stage definition.
-- The shared **Unstuck** track and **このゆびとまれ (Kono Yubi Tomare)**, both encoded as V-Slice instrumentals.
-- Automatically generated rhythm-aware charts for both tracks, with synchronized note timings for Nova and Fizzgig. No separate character vocal stems are generated.
-- Partial drawn Nova and Fizzgig animation imports.
-- Registered Nova and Fizzgig health icons generated from the approved character artwork.
-- Automated structural checks and a GitHub Actions packaging workflow.
+- Week 1 contains **Unstuck** and **このゆびとまれ (Kono Yubi Tomare)**.
+- Both songs use their shared full audio as the instrumental; no separate character vocal stems are required.
+- The chart generator now analyses voiced regions and estimates vowel families instead of placing notes from the beat grid alone.
+- Requested lane mapping: **A → UP**, **O → DOWN**, **EE → LEFT**, **half-O/AH → RIGHT**.
+- Both characters receive the same detected vocal timing and lane pattern.
+- Only **Hard** difficulty is exposed. Hard scroll speed is set to **2.0x**.
+- Partial drawn Nova and Fizzgig animation imports, generated health icons, and the custom stage are included.
 
-### Animation status
+### Important chart limitation
 
-Supplied drawn sheets are imported where available. Missing directions now use one stable fallback pose repeated for the required frame count; they no longer use the old whole-image mesh deformation as a fake animation. Those directions remain placeholders until proper drawn frames are supplied. Imported sheet orientation and alignment still require in-game review.
+The vocal detector uses pYIN pitch/voicing detection and LPC formant estimates. This is a much more voice-focused starting point than beat-only charting, but it is still an acoustic heuristic, not a trained vocal-separation or phoneme-recognition model. Backing instruments can be mistaken for voice, and sung vowels can be classified incorrectly. The generated charts must be listened to and playtested; a successful Actions run only proves structural checks and packaging.
 
 ### Still unfinished
 
-- In-game verification and manual refinement of the automatically generated charts for Unstuck and このゆびとまれ.
+- Manual correction of vocal syllable timing and vowel lanes for both songs.
+- In-game verification on the target FNF build.
 - Story Mode dialogue, cutscenes, and a complete week presentation.
 - Dedicated losing expressions for the health icons.
 - Final drawn poses for every idle and singing direction.
 - Complete custom menus, Freeplay presentation, Settings, Credits, and UI sound effects.
-- In-game verification on the target FNF build, including stage loading and icon rendering.
-
-A green GitHub Actions run confirms only that automated structural checks and packaging passed. It does not prove that the game loads or plays every asset correctly.
 
 ## Download a repair build
 
@@ -51,9 +49,8 @@ If **Open Data Folder** is unavailable in your build, don't guess a storage path
 
 ## Project structure
 
-- `mods/midnight-fuse/` — installable V-Slice mod root, song, level, stage, characters, and generated audio.
+- `mods/midnight-fuse/` — installable V-Slice mod root, songs, level, stage, characters, and audio.
 - `assets/animation-source/` — preserved original animation source sheets.
-- `data/` — engine-neutral authoring definitions and source chart.
 - `scripts/` — asset generation and validation.
 - `.github/workflows/` — automated checks and packaging.
 
