@@ -128,12 +128,14 @@ def check_song():
                 ERRORS.append(f"{character} {name} must use {expected_rate} FPS.")
         check_character_atlas(character, char_data)
 
+    event_times = {}
     for difficulty in ("easy", "normal", "hard"):
         notes = chart.get("notes", {}).get(difficulty)
         if not isinstance(notes, list) or not notes:
             ERRORS.append(f"Missing chart notes for {difficulty}.")
             continue
         previous = -1
+        lanes_by_time = {}
         for note in notes:
             if not isinstance(note.get("t"), (int, float)) or note["t"] < previous:
                 ERRORS.append(f"{difficulty} notes must have sorted numeric timestamps.")
@@ -145,7 +147,18 @@ def check_song():
             if note.get("l", 0) < 0:
                 ERRORS.append(f"{difficulty} hold length cannot be negative.")
                 break
+            lanes_by_time.setdefault(note["t"], set()).add(note["d"])
+        event_times[difficulty] = set(lanes_by_time)
+        for timestamp, lanes in lanes_by_time.items():
+            if len(lanes) != 2 or not any(lane < 4 for lane in lanes) or not any(lane >= 4 for lane in lanes):
+                ERRORS.append(f"{difficulty} event at {timestamp}ms is not synchronized across Nova and Fizzgig.")
+                break
         print(f"OK chart {difficulty}: {len(notes)} notes")
+    if all(name in event_times for name in ("easy", "normal", "hard")):
+        if not event_times["easy"].issubset(event_times["normal"]):
+            ERRORS.append("Normal chart must retain every Easy timing.")
+        if not event_times["normal"].issubset(event_times["hard"]):
+            ERRORS.append("Hard chart must retain every Normal timing.")
 
 
 def main():
