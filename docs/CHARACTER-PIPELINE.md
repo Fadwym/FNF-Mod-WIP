@@ -32,4 +32,4 @@ Keep Nova and Fizzgig's identities, colors, silhouettes, accessories, and costum
 
 The approved source is one flattened illustration. The current generator produces a **procedural placeholder atlas** by spatially deforming that cutout. It does not create genuine new drawings, independently articulate limbs, or invent unseen expressions. It must not be described as finished hand-drawn animation.
 
-The atlas remains useful as a temporary integration test for Sparrow loading and animation-prefix wiring. The final art pass still requires actual layered artwork or separately drawn poses. The validator checks the generated atlas dimensions, all 32 frame names, and that every JSON animation prefix exists.
+The atlas remains a temporary integration test, not the requested redraw. Final poses still require layered artwork or separately drawn frames. The generator packs 32 frames into a 4-column by 8-row atlas (2048x5120), avoiding the old 20,480px vertical strip. Validation checks RGBA mode, atlas dimensions, all frame names, frame bounds, and every JSON animation prefix.
