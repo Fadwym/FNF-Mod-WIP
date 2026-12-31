@@ -71,7 +71,11 @@ def check_song():
         animation_names = {a.get("name") for a in char_data.get("animations", [])}
         required_animations = {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"}
         if not required_animations.issubset(animation_names):
-            ERRORS.append(f"{character} is missing one or more required prototype animations.")
+            ERRORS.append(f"{character} is missing one or more required animations.")
+        for animation in char_data.get("animations", []):
+            expected_rate = 10 if animation.get("name") == "idle" else 12
+            if animation.get("frameRate") != expected_rate:
+                ERRORS.append(f"{character} {animation.get('name')} must use {expected_rate} FPS.")
     for difficulty in ("easy", "normal", "hard"):
         notes = chart.get("notes", {}).get(difficulty)
         if not isinstance(notes, list) or not notes:
