@@ -6,227 +6,31 @@
   "characters": {
     "bf": {
       "zIndex": 30,
-      "position": [
-        770,
-        300
-      ],
+      "position": [770, 300],
       "scale": 1,
-      "cameraOffsets": [
-        -100,
-        -100
-      ]
+      "cameraOffsets": [-100, -100]
     },
     "dad": {
       "zIndex": 30,
-      "position": [
-        120,
-        270
-      ],
+      "position": [120, 270],
       "scale": 1,
-      "cameraOffsets": [
-        100,
-        -100
-      ]
+      "cameraOffsets": [100, -100]
     },
     "gf": {
-      "zIndex": 35,
-      "position": [
-        430,
-        190
-      ],
+      "zIndex": 10,
+      "position": [430, 190],
       "scale": 0.9,
-      "cameraOffsets": [
-        0,
-        0
-      ]
+      "cameraOffsets": [0, 0]
     }
   },
   "props": [
     {
-      "name": "night-sky",
-      "assetPath": "#171025",
-      "position": [
-        -900,
-        -700
-      ],
+      "name": "neon-rooftop-nightscape",
+      "assetPath": "stages/neon-rooftop",
+      "position": [-900, -700],
       "zIndex": -100,
-      "scale": [
-        3000,
-        1900
-      ],
-      "scroll": [
-        0.1,
-        0.1
-      ]
-    },
-    {
-      "name": "distant-violet-glow",
-      "assetPath": "#35204F",
-      "position": [
-        -500,
-        40
-      ],
-      "zIndex": -90,
-      "scale": [
-        2300,
-        760
-      ],
-      "alpha": 0.9,
-      "scroll": [
-        0.25,
-        0.25
-      ]
-    },
-    {
-      "name": "back-neon-panel",
-      "assetPath": "#241A3A",
-      "position": [
-        -350,
-        90
-      ],
-      "zIndex": -80,
-      "scale": [
-        2100,
-        620
-      ],
-      "scroll": [
-        0.35,
-        0.35
-      ]
-    },
-    {
-      "name": "left-neon-column",
-      "assetPath": "#A64DFF",
-      "position": [
-        -170,
-        80
-      ],
-      "zIndex": -70,
-      "scale": [
-        18,
-        590
-      ],
-      "alpha": 0.8,
-      "scroll": [
-        0.4,
-        0.4
-      ]
-    },
-    {
-      "name": "right-neon-column",
-      "assetPath": "#FF4FA3",
-      "position": [
-        1540,
-        80
-      ],
-      "zIndex": -70,
-      "scale": [
-        18,
-        590
-      ],
-      "alpha": 0.8,
-      "scroll": [
-        0.4,
-        0.4
-      ]
-    },
-    {
-      "name": "horizon-line",
-      "assetPath": "#F5B84B",
-      "position": [
-        -500,
-        590
-      ],
-      "zIndex": -60,
-      "scale": [
-        2300,
-        8
-      ],
-      "alpha": 0.9,
-      "scroll": [
-        0.5,
-        0.5
-      ]
-    },
-    {
-      "name": "stage-platform",
-      "assetPath": "#100D1B",
-      "position": [
-        -600,
-        610
-      ],
-      "zIndex": -20,
-      "scale": [
-        2500,
-        700
-      ],
-      "scroll": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "name": "platform-edge",
-      "assetPath": "#8D43D7",
-      "position": [
-        -600,
-        610
-      ],
-      "zIndex": -10,
-      "scale": [
-        2500,
-        12
-      ],
-      "scroll": [
-        0.8,
-        0.8
-      ]
-    },
-    {
-      "name": "gold-accent-left",
-      "assetPath": "#F5B84B",
-      "position": [
-        -160,
-        625
-      ],
-      "zIndex": -5,
-      "scale": [
-        260,
-        7
-      ],
-      "alpha": 0.95
-    },
-    {
-      "name": "gold-accent-right",
-      "assetPath": "#F5B84B",
-      "position": [
-        1390,
-        625
-      ],
-      "zIndex": -5,
-      "scale": [
-        260,
-        7
-      ],
-      "alpha": 0.95
-    },
-    {
-      "name": "foreground-shadow",
-      "assetPath": "#090711",
-      "position": [
-        -700,
-        1000
-      ],
-      "zIndex": 80,
-      "scale": [
-        2600,
-        260
-      ],
-      "alpha": 0.75,
-      "scroll": [
-        1.1,
-        1.1
-      ]
+      "scale": [3000, 1900],
+      "scroll": [0.18, 0.18]
     }
   ]
 }
