@@ -38,7 +38,8 @@ def main():
         "version": "2.0.0",
         "scrollSpeed": {"easy": 1, "normal": 1, "hard": 1},
         "events": [],
-        "notes": {"easy": notes[::3], "normal": notes[::2], "hard": notes}
+        "notes": {"easy": notes[::3], "normal": notes[::2], "hard": notes},
+        "generatedBy": "Midnight Fuse Unstuck audio chart generator"
     }
     CHART.write_text(json.dumps(chart, indent=2) + "\n", encoding="utf-8")
     metadata = json.loads(META.read_text(encoding="utf-8"))
@@ -46,7 +47,7 @@ def main():
     metadata["songName"] = "Unstuck"
     metadata["artist"] = "Unstuck"
     metadata["playData"]["previewStart"] = 0
-    metadata["playData"]["previewEnd"] = min(20, len(y) / sr)
+    metadata["playData"]["previewEnd"] = min(20000, round(len(y) / sr * 1000))
     metadata["generatedBy"] = "Unstuck audio onset/beat analysis"
     META.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(f"Charted Unstuck: {len(snapped)} timing points, {len(notes)} notes, estimated {bpm:.2f} BPM, {len(y)/sr:.2f}s")
