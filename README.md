@@ -13,6 +13,8 @@ An in-development Friday Night Funkin' V-Slice community mod.
 
 ## Development status
 
+**Mod version: Alpha 1.0** — first menu and presentation milestone. The Alpha 1.0 target includes the intro, main menu, Story Mode, Freeplay, Settings, Credits, UI transitions, and sound effects. This is a development target, not a claim that those features are already playable.
+
 **Phase 0 — project bootstrap.** This repository is being set up for reproducible builds. The HTML prototype is a design/reference source, not the finished game.
 
 ### Planned structure
