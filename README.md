@@ -20,20 +20,29 @@ An in-development Friday Night Funkin' V-Slice community mod.
 - Midnight Fuse song metadata and V-Slice chart data.
 - Easy, Normal and Hard chart note sets converted from the preserved 132 BPM source patterns.
 - A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
-- Automated checks for the song metadata, level registration, chart note lanes and timestamps.
-- A ZIP artifact containing the installable mod folder.
+- A separate FNFC Chart Editor playtest package with a root-level `manifest.json`.
+- Automated checks for song metadata, level registration, chart note lanes/timestamps, and FNFC archive contents.
+- Separate ZIP artifacts for the installable mod folder and Chart Editor playtest file.
 
 **Still in development:** custom Nova/Fizzgig in-game sprite atlases and animations, final stage art, vocals, intro sequence, and replacement menu UI. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
 
-## Installing a test build on Android
+## Choose the correct download
 
-1. Open a successful run under [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions).
-2. Download the `midnight-fuse-mod-<commit>` artifact.
-3. Extract the ZIP; it contains a folder named `midnight-fuse`.
-4. In Friday Night Funkin', open **Options → Open Data Folder**.
-5. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
-6. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
-7. Fully close and reopen the game, then check the mod list.
+Open a successful run under [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions). It produces two different packages:
+
+- **`midnight-fuse-chart-fnfc-<commit>`** — the `.fnfc` file for the game's Chart Editor/playtest flow. Use this when you want to open the chart file. It contains `manifest.json` at the archive root.
+- **`midnight-fuse-mod-<commit>`** — the mod folder ZIP for installing through the game's mod system. Do **not** open this ZIP in the Chart Editor; extract it and install the folder as described below.
+
+If the Chart Editor reports **“Could not locate manifest”**, make sure you downloaded the `midnight-fuse-chart-fnfc` artifact from the newest successful run, not an older chart export or the mod ZIP.
+
+## Installing the mod folder on Android
+
+1. Download the `midnight-fuse-mod-<commit>` artifact from a successful Actions run.
+2. Extract the ZIP; it contains a folder named `midnight-fuse`.
+3. In Friday Night Funkin', open **Options → Open Data Folder**.
+4. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
+5. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
+6. Fully close and reopen the game, then check the mod list.
 
 If **Open Data Folder** is unavailable in your build, don't guess a storage path; check the installation-specific instructions before moving files.
 
