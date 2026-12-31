@@ -1,5 +1,8 @@
 # Midnight Fuse — Menu & Presentation Design
 
+**Mod milestone: Alpha 1.0** — first menu and presentation release target.
+
+
 Status: implementation blueprint; visual direction locked.
 
 ## Art direction
