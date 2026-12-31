@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/characters/character-reference.png"
+SOURCE = ROOT / "5a820dd2-eb90-4996-b182-971aee1efe38.png"
 OUT = ROOT / "mods/midnight-fuse/images/characters"
 FRAME_W, FRAME_H = 512, 640
 
@@ -86,8 +86,8 @@ def main():
     source = Image.open(SOURCE).convert("RGBA")
     if source.size != (1536, 1024):
         raise RuntimeError(f"Expected 1536x1024 reference sheet, got {source.size}")
-    build_atlas(source, (40, 0, 770, 1024), "nova")
-    build_atlas(source, (740, 0, 1490, 1024), "fizzgig")
+    build_atlas(source, (40, 0, 780, 1024), "nova")
+    build_atlas(source, (750, 0, 1490, 1024), "fizzgig")
 
 
 if __name__ == "__main__":
