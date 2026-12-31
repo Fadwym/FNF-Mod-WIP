@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate a shared, rhythm-aware V-Slice chart from an MP3."""
+"""Build a hard-only V-Slice chart from detected sung-vocal syllables.
+
+This is an acoustic heuristic, not a trained source-separation model: pYIN finds
+voiced regions, then LPC formants estimate the vowel family for each region.
+"""
 import argparse
 import json
 from pathlib import Path
@@ -9,15 +13,19 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 SR = 22050
-HOP = 512
+HOP = 256
+FRAME = 2048
 
-
-def nearest_strength(envelope, seconds):
-    frame = int(round(seconds * SR / HOP))
-    radius = max(1, int(round(0.035 * SR / HOP)))
-    left = max(0, frame - radius)
-    right = min(len(envelope), frame + radius + 1)
-    return float(np.max(envelope[left:right])) if right > left else 0.0
+# Approximate vowel prototypes (F1, F2 in Hz).  The requested game mapping is:
+# A -> UP, O -> DOWN, EE -> LEFT, half-O/AH -> RIGHT.
+VOWELS = {
+    "A": (800.0, 1300.0, 2),
+    "O": (500.0, 900.0, 1),
+    "EE": (300.0, 2300.0, 0),
+    "E": (450.0, 1900.0, 0),
+    "AH": (600.0, 1200.0, 3),
+    "HALF_O": (600.0, 1000.0, 3),
+}
 
 
 def paired_notes(events):
@@ -28,124 +36,132 @@ def paired_notes(events):
     return sorted(result, key=lambda note: (note["t"], note["d"]))
 
 
-def analyse(audio_path):
+def estimate_formants(signal):
+    """Return rough first two LPC formants for a short voiced window."""
+    if len(signal) < 512 or float(np.max(np.abs(signal))) < 1e-5:
+        return None
+    x = librosa.resample(signal.astype(np.float64), orig_sr=SR, target_sr=10000)
+    x = librosa.effects.preemphasis(x)
+    x = x * np.hamming(len(x))
+    try:
+        coeff = librosa.lpc(x, order=16)
+        roots = np.roots(coeff)
+    except Exception:
+        return None
+    roots = [r for r in roots if np.imag(r) > 0.01]
+    freqs = sorted(float(np.angle(r) * 10000 / (2 * np.pi))
+                   for r in roots if 180 < np.angle(r) * 10000 / (2 * np.pi) < 3800)
+    # LPC can produce spurious peaks; retain plausible low/mid formants.
+    if len(freqs) < 2:
+        return None
+    return freqs[0], freqs[1]
+
+
+def classify_vowel(signal):
+    formants = estimate_formants(signal)
+    if formants is None:
+        return "AH", 3
+    f1, f2 = formants
+    # Relative distance keeps F1/F2 scale differences from dominating.
+    best = min(VOWELS, key=lambda name:
+               ((f1 - VOWELS[name][0]) / 350.0) ** 2 +
+               ((f2 - VOWELS[name][1]) / 650.0) ** 2)
+    return best, VOWELS[best][2]
+
+
+def analyse_vocals(audio_path):
     audio, _ = librosa.load(str(audio_path), sr=SR, mono=True)
     duration = len(audio) / SR
     if not len(audio) or duration < 2:
-        raise SystemExit(f"{audio_path.name} is empty or too short to chart.")
+        raise SystemExit(f"{audio_path.name} is empty or too short.")
 
-    _, percussive = librosa.effects.hpss(audio)
-    onset_env = librosa.onset.onset_strength(
-        y=percussive, sr=SR, hop_length=HOP, aggregate=np.median
+    # Harmonic/percussive separation reduces drum transients before pitch/VAD.
+    harmonic, _ = librosa.effects.hpss(audio)
+    f0, voiced, probability = librosa.pyin(
+        harmonic, fmin=115, fmax=1050, sr=SR, frame_length=FRAME,
+        hop_length=HOP, fill_na=np.nan
     )
-    if not len(onset_env) or float(np.max(onset_env)) <= 0:
-        raise SystemExit(f"Could not detect usable rhythmic onsets in {audio_path.name}.")
+    voiced = np.asarray(voiced, dtype=bool)
+    probability = np.nan_to_num(np.asarray(probability), nan=0.0)
+    rms = librosa.feature.rms(y=harmonic, frame_length=FRAME, hop_length=HOP)[0]
+    usable = voiced & (probability >= 0.48)
+    if len(rms):
+        usable &= rms >= max(float(np.max(rms)) * 0.018, 0.002)
 
-    tempo_estimate, beat_times = librosa.beat.beat_track(
-        y=percussive, sr=SR, hop_length=HOP, units="time", trim=False
-    )
-    beat_times = np.asarray(beat_times, dtype=float)
-    beat_times = beat_times[np.isfinite(beat_times)]
-    beat_times = beat_times[(beat_times >= 0) & (beat_times < duration - 0.08)]
+    # Convert voiced frames into syllable-like regions, joining tiny pitch gaps.
+    indices = np.flatnonzero(usable)
+    if not len(indices):
+        raise SystemExit(
+            f"No confident voiced regions found in {audio_path.name}; "
+            "refusing to invent beat-only notes."
+        )
+    groups = []
+    start = previous = int(indices[0])
+    for idx in indices[1:]:
+        idx = int(idx)
+        if idx - previous > 7:  # ~81 ms gap
+            if previous - start >= 5:
+                groups.append((start, previous))
+            start = idx
+        previous = idx
+    if previous - start >= 5:
+        groups.append((start, previous))
 
-    intervals = np.diff(beat_times)
-    intervals = intervals[(intervals >= 0.25) & (intervals <= 1.2)]
-    if len(intervals):
-        beat_period = float(np.median(intervals))
-    else:
-        raw_tempo = float(np.asarray(tempo_estimate).reshape(-1)[0])
-        if not np.isfinite(raw_tempo) or not 50 <= raw_tempo <= 240:
-            raw_tempo = 120.0
-        beat_period = 60.0 / raw_tempo
-
-    bpm = float(np.clip(60.0 / beat_period, 50.0, 240.0))
-    if len(beat_times) < 2:
-        beat_times = np.arange(0.0, duration, 60.0 / bpm)
-
-    candidates = {}
-    for beat_index, beat_start in enumerate(beat_times):
-        if beat_start >= duration - 0.08:
+    events = []
+    for start, end in groups:
+        start_s = start * HOP / SR
+        end_s = end * HOP / SR
+        if end_s - start_s < 0.075:
             continue
-        if beat_index + 1 < len(beat_times):
-            interval = beat_times[beat_index + 1] - beat_start
-            if not 0.25 <= interval <= 1.2:
-                interval = beat_period
-        else:
-            interval = beat_period
+        # Classify the stable middle of the voiced region, avoiding consonants.
+        center = int(((start_s + end_s) * 0.5) * SR)
+        half = int(0.055 * SR)
+        window = harmonic[max(0, center-half):min(len(harmonic), center+half)]
+        vowel, lane = classify_vowel(window)
+        timestamp = max(0, int(round(start_s * 1000)))
+        if timestamp < 120:
+            timestamp = 0
+        events.append({"t": timestamp, "lane": lane, "vowel": vowel})
 
-        for subdivision in range(4):
-            seconds = float(beat_start + interval * subdivision / 4.0)
-            if seconds >= duration - 0.08:
-                continue
-            key = int(round(seconds * 1000))
-            candidates[key] = {
-                "seconds": seconds,
-                "beat": beat_index,
-                "sub": subdivision,
-                "strength": nearest_strength(onset_env, seconds),
-            }
-
-    if not candidates:
-        raise SystemExit(f"No usable beat grid for {audio_path.name}.")
-
-    maximum = max(item["strength"] for item in candidates.values()) or 1.0
-    for item in candidates.values():
-        item["score"] = item["strength"] / maximum
-
-    lane_pattern = (0, 2, 1, 3)
-
-    def build_events(difficulty):
-        selected = []
-        for item in sorted(candidates.values(), key=lambda value: value["seconds"]):
-            sub, beat, score = item["sub"], item["beat"], item["score"]
-            if difficulty == "easy":
-                include = sub == 0
-            elif difficulty == "normal":
-                include = sub == 0 or (sub == 2 and score >= 0.22)
-            else:
-                include = sub == 0 or score >= 0.16
-            if not include:
-                continue
-            lane_index = (beat + (sub // 2) + (beat // 4)) % 4
-            selected.append({
-                "t": int(round(item["seconds"] * 1000)),
-                "lane": lane_pattern[lane_index],
-            })
-        unique = {event["t"]: event for event in selected}
-        return [unique[t] for t in sorted(unique)]
-
-    events = {name: build_events(name) for name in ("easy", "normal", "hard")}
-    for name, notes in events.items():
-        if not notes:
-            raise SystemExit(f"Converter produced no {name} notes for {audio_path.name}.")
-    return events, bpm, duration
+    # Merge detections that belong to the same sustained syllable.
+    merged = []
+    for event in events:
+        if merged and event["t"] - merged[-1]["t"] < 105:
+            continue
+        merged.append(event)
+    if len(merged) < 8:
+        raise SystemExit(
+            f"Only {len(merged)} vocal syllables detected in {audio_path.name}; "
+            "the vocal detector needs review rather than silently charting the beat."
+        )
+    return merged, duration
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--audio", required=True, help="MP3 path relative to repository root")
-    parser.add_argument("--song-id", required=True, help="V-Slice song folder/id")
-    parser.add_argument("--song-name", required=True, help="Displayed song title")
-    parser.add_argument("--artist", required=True, help="Displayed artist")
+    parser.add_argument("--audio", required=True, help="Audio path relative to repository root")
+    parser.add_argument("--song-id", required=True)
+    parser.add_argument("--song-name", required=True)
+    parser.add_argument("--artist", required=True)
+    parser.add_argument("--scroll-speed", type=float, default=2.0)
     args = parser.parse_args()
+    if not 0.5 <= args.scroll_speed <= 5.0:
+        raise SystemExit("--scroll-speed must be between 0.5 and 5.0")
 
     audio_path = ROOT / args.audio
-    song_id = args.song_id
-    data_dir = ROOT / "mods/midnight-fuse/data/songs" / song_id
-    metadata_path = data_dir / f"{song_id}-metadata.json"
-    chart_path = data_dir / f"{song_id}-chart.json"
-    if not audio_path.is_file():
-        raise SystemExit(f"Missing source audio: {audio_path}")
-    if not metadata_path.is_file():
-        raise SystemExit(f"Missing V-Slice metadata template: {metadata_path}")
+    data_dir = ROOT / "mods/midnight-fuse/data/songs" / args.song_id
+    metadata_path = data_dir / f"{args.song_id}-metadata.json"
+    chart_path = data_dir / f"{args.song_id}-chart.json"
+    if not audio_path.is_file() or not metadata_path.is_file():
+        raise SystemExit(f"Missing audio or metadata template for {args.song_id}")
 
-    events, bpm, duration = analyse(audio_path)
+    events, duration = analyse_vocals(audio_path)
     chart = {
         "version": "2.0.0",
-        "scrollSpeed": {"easy": 1.0, "normal": 1.0, "hard": 1.0},
+        "scrollSpeed": {"hard": args.scroll_speed},
         "events": [],
-        "notes": {name: paired_notes(notes) for name, notes in events.items()},
-        "generatedBy": "Midnight Fuse rhythm-aware audio chart converter",
+        "notes": {"hard": paired_notes(events)},
+        "generatedBy": "Midnight Fuse vocal vowel detector (pYIN + LPC)",
     }
     data_dir.mkdir(parents=True, exist_ok=True)
     chart_path.write_text(json.dumps(chart, indent=2) + "\n", encoding="utf-8")
@@ -154,16 +170,18 @@ def main():
     metadata["songName"] = args.song_name
     metadata["artist"] = args.artist
     metadata["timeFormat"] = "ms"
-    metadata["timeChanges"] = [{
-        "t": 0, "bpm": round(bpm, 3), "n": 4, "d": 4, "bt": [4, 4, 4, 4]
-    }]
+    metadata["playData"]["difficulties"] = ["hard"]
+    metadata["playData"]["ratings"] = {"hard": 3}
     metadata["playData"]["previewStart"] = 0
     metadata["playData"]["previewEnd"] = min(20000, int(round(duration * 1000)))
-    metadata["generatedBy"] = "Midnight Fuse rhythm-aware audio chart converter"
+    metadata["generatedBy"] = "Midnight Fuse vocal vowel detector (pYIN + LPC)"
     metadata_path.write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
 
-    counts = ", ".join(f"{name}={len(notes)}" for name, notes in events.items())
-    print(f"{args.song_name}: {counts} events; {bpm:.2f} BPM; {duration:.2f}s")
+    counts = {}
+    for event in events:
+        counts[event["vowel"]] = counts.get(event["vowel"], 0) + 1
+    print(f"{args.song_name}: {len(events)} vocal events; vowels={counts}; "
+          f"scroll speed={args.scroll_speed:.2f}x")
 
 
 if __name__ == "__main__":
