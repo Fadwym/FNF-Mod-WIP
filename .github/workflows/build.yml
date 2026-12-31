@@ -21,7 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Install image and audio analysis tooling
         run: python -m pip install --upgrade Pillow librosa numpy
-      - name: Fetch Unstuck source track
+      - name: Fetch source tracks
         uses: actions/checkout@v4
         with:
           repository: Fadwym/Example
@@ -39,11 +39,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Analyse both songs and generate shared beat charts
+      - name: Detect sung vowels and generate Hard-only charts
         run: |
-          python scripts/chart_unstuck.py --audio "audio-source/Unstuck.mp3" --song-id "midnight-fuse" --song-name "Unstuck" --artist "Unstuck"
-          python scripts/chart_unstuck.py --audio "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" --song-id "kono-yubi-tomare" --song-name "このゆびとまれ" --artist "LonePi feat. 重音テト & 花隈千冬"
-      - name: Validate project definitions and both generated charts
+          python scripts/chart_unstuck.py --audio "audio-source/Unstuck.mp3" --song-id "midnight-fuse" --song-name "Unstuck" --artist "Unstuck" --scroll-speed 2.0
+          python scripts/chart_unstuck.py --audio "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" --song-id "kono-yubi-tomare" --song-name "このゆびとまれ" --artist "LonePi feat. 重音テト & 花隈千冬" --scroll-speed 2.0
+      - name: Validate project definitions and vocal charts
         run: python scripts/validate_project.py
       - name: Encode both shared tracks for V-Slice
         run: |
