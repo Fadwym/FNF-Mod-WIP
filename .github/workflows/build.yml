@@ -41,19 +41,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Analyse Unstuck and generate shared beat chart
-        run: python scripts/chart_unstuck.py
-      - name: Encode shared Unstuck track for V-Slice
+      - name: Analyse both songs and generate shared beat charts
         run: |
-          mkdir -p mods/midnight-fuse/songs/midnight-fuse
-          ffmpeg -y -hide_banner -loglevel error -i audio-source/Unstuck.mp3 -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
-          rm -f mods/midnight-fuse/songs/midnight-fuse/Voices.ogg
+          python scripts/chart_unstuck.py --audio "audio-source/Unstuck.mp3" --song-id "midnight-fuse" --song-name "Unstuck" --artist "Unstuck"
+          python scripts/chart_unstuck.py --audio "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" --song-id "kono-yubi-tomare" --song-name "このゆびとまれ" --artist "LonePi feat. 重音テト & 花隈千冬"
+      - name: Encode both shared tracks for V-Slice
+        run: |
+          mkdir -p mods/midnight-fuse/songs/midnight-fuse mods/midnight-fuse/songs/kono-yubi-tomare
+          ffmpeg -y -hide_banner -loglevel error -i "audio-source/Unstuck.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
+          ffmpeg -y -hide_banner -loglevel error -i "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/kono-yubi-tomare/Inst.ogg
+          rm -f mods/midnight-fuse/songs/midnight-fuse/Voices.ogg mods/midnight-fuse/songs/kono-yubi-tomare/Voices.ogg
       - name: Prepare installable mod folder
         run: |
           mkdir -p dist/package
           cp -a mods/midnight-fuse dist/package/midnight-fuse
           test -s dist/package/midnight-fuse/_polymod_meta.json
           test -s dist/package/midnight-fuse/songs/midnight-fuse/Inst.ogg
+          test -s dist/package/midnight-fuse/songs/kono-yubi-tomare/Inst.ogg
+          test -s dist/package/midnight-fuse/data/songs/kono-yubi-tomare/kono-yubi-tomare-chart.json
+          test -s dist/package/midnight-fuse/data/songs/kono-yubi-tomare/kono-yubi-tomare-metadata.json
           test -s dist/package/midnight-fuse/images/characters/nova.png
           test -s dist/package/midnight-fuse/images/characters/fizzgig.png
           test -s dist/package/midnight-fuse/images/icons/icon-nova.png
