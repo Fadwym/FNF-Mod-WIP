@@ -20,11 +20,12 @@ An in-development Friday Night Funkin' V-Slice community mod.
 - Midnight Fuse song metadata and V-Slice chart data.
 - Easy, Normal and Hard chart note sets converted from the preserved 132 BPM source patterns.
 - A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
+- A chart-synchronised synthetic vocal stem, encoded as `Voices.ogg` by GitHub Actions. Player-side and opponent-side notes use distinct vowel-like synth timbres; these are placeholder vocals, not final recorded character performances.
 - A separate FNFC Chart Editor playtest package with a root-level `manifest.json`.
 - Automated checks for song metadata, level registration, chart note lanes/timestamps, and FNFC archive contents.
 - Separate ZIP artifacts for the installable mod folder and Chart Editor playtest file.
 
-**Still in development:** custom Nova/Fizzgig in-game sprite atlases and animations, final stage art, vocals, intro sequence, and replacement menu UI. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
+**Still in development:** custom Nova/Fizzgig in-game sprite atlases and animations, final stage art, final character voice performances, intro sequence, and replacement menu UI. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
 
 ## Choose the correct download
 
