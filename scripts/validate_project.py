@@ -42,9 +42,23 @@ def check_song():
         ERRORS.append("Midnight Fuse song must reference its custom stage.")
     if stage.get("version") != "1.0.2" or not stage.get("props"):
         ERRORS.append("Midnight Fuse stage must use stage data 1.0.2 and contain props.")
-    for character in ("bf", "dad", "gf"):
+    for character in ("nova", "fizzgig", "gf"):
         if character not in stage.get("characters", {}):
             ERRORS.append(f"Midnight Fuse stage is missing {character} positioning data.")
+
+    for character in ("nova", "fizzgig"):
+        char_path = MOD / f"data/characters/{character}.json"
+        char_data = load_json(char_path)
+        if not char_data:
+            continue
+        if char_data.get("version") != "1.0.2" or char_data.get("renderType") != "sparrow":
+            ERRORS.append(f"{character} must use V-Slice Sparrow character data 1.0.2.")
+        if char_data.get("assetPath") != f"characters/{character}":
+            ERRORS.append(f"{character} assetPath does not match its generated atlas.")
+        animation_names = {a.get("name") for a in char_data.get("animations", [])}
+        required_animations = {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"}
+        if not required_animations.issubset(animation_names):
+            ERRORS.append(f"{character} is missing one or more required prototype animations.")
     for difficulty in ("easy", "normal", "hard"):
         notes = chart.get("notes", {}).get(difficulty)
         if not isinstance(notes, list) or not notes:
@@ -71,7 +85,10 @@ def main():
     check_song()
     for path in (ROOT / "README.md", ROOT / ".github/workflows/build.yml",
                  ROOT / "scripts/generate_instrumental.py",
-                 ROOT / "scripts/generate_vocals.py"):
+                 ROOT / "scripts/generate_vocals.py",
+                 ROOT / "scripts/generate_character_atlases.py",
+                 MOD / "data/characters/nova.json",
+                 MOD / "data/characters/fizzgig.json"):
         if not path.is_file():
             ERRORS.append(f"Missing required file: {path.relative_to(ROOT)}")
     if ERRORS:
