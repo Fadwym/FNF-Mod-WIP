@@ -21,6 +21,15 @@ jobs:
           python-version: "3.12"
       - name: Validate project definitions
         run: python scripts/validate_project.py
+      - name: Install audio encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Generate original instrumental
+        run: |
+          python scripts/generate_instrumental.py
+          mkdir -p mods/midnight-fuse/songs/midnight-fuse
+          ffmpeg -y -hide_banner -loglevel error -i dist/midnight-fuse-inst.wav -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
       - name: Package V-Slice mod folder
         run: |
           mkdir -p dist
