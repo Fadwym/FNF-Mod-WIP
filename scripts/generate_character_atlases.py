@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate animated Sparrow atlases for Midnight Fuse from the approved character sheet.
+"""Generate Sparrow atlases from the project's approved Nova/Fizzgig reference sheet.
 
-The motion frames are procedural animation passes over the approved art. They preserve
-the source designs; dedicated drawn singing poses can replace these passes later.
+Idle frames intentionally use only near-imperceptible motion to avoid a strong
+whole-body bounce. Singing frames remain prototype movement accents, not final
+hand-drawn directional poses.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -33,7 +34,6 @@ def fit_character(source, box, name):
 
 
 def motion_frame(base, angle=0, dx=0, dy=0, sx=1.0, sy=1.0):
-    # Transform around a stable foot pivot so the character does not slide in the atlas.
     scaled = base.resize((max(1, round(FRAME_W*sx)), max(1, round(FRAME_H*sy))),
                          Image.Resampling.BICUBIC)
     canvas = Image.new("RGBA", base.size, (0, 0, 0, 0))
@@ -47,15 +47,13 @@ def motion_frame(base, angle=0, dx=0, dy=0, sx=1.0, sy=1.0):
 
 def build_atlas(source, box, name):
     base = fit_character(source, box, name)
+    # A gentle breathing/settling loop, not a pronounced vertical hop.
     frames = [
-        ("idle0000", motion_frame(base, angle=-1.0, dy=-1)),
-        ("idle0001", motion_frame(base, angle=0.0, dy=-5, sy=1.008)),
-        ("idle0002", motion_frame(base, angle=1.0, dy=-2)),
-        ("idle0003", motion_frame(base, angle=0.0, dy=0, sy=0.995)),
+        ("idle0000", motion_frame(base, angle=-0.12, dy=0, sy=1.000)),
+        ("idle0001", motion_frame(base, angle=0.0, dy=-1, sy=1.001)),
+        ("idle0002", motion_frame(base, angle=0.12, dy=0, sy=1.000)),
+        ("idle0003", motion_frame(base, angle=0.0, dy=0, sy=0.999)),
     ]
-
-    # Directional accents are animated transforms of the approved pose, not claims
-    # that the final hand-drawn directional poses are complete.
     singing = {
         "singLEFT":  [(-4.0, -5, -1, 1.00, 1.00), (-2.0, -2, -3, 1.01, 0.995)],
         "singDOWN": [(0.0, 0, 3, 1.015, 0.975), (0.0, 0, 1, 1.00, 0.985)],
@@ -66,7 +64,6 @@ def build_atlas(source, box, name):
         for index, (angle, dx, dy, sx, sy) in enumerate(variants):
             frames.append((f"{prefix}{index:04d}",
                            motion_frame(base, angle, dx, dy, sx, sy)))
-
     atlas = Image.new("RGBA", (FRAME_W, FRAME_H * len(frames)), (0, 0, 0, 0))
     root = ET.Element("TextureAtlas", imagePath=f"{name}.png")
     for index, (frame_name, image) in enumerate(frames):
@@ -79,7 +76,7 @@ def build_atlas(source, box, name):
     OUT.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT / f"{name}.png", optimize=True)
     ET.ElementTree(root).write(OUT / f"{name}.xml", encoding="utf-8", xml_declaration=True)
-    print(f"Generated {name}: {len(frames)} animated frames (4 idle + 2 per singing direction)")
+    print(f"Generated {name}: {len(frames)} frames (subtle idle + prototype singing accents)")
 
 
 def main():
