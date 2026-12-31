@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "project": "Midnight Fuse",
+  "visualIdentity": {
+    "charactersLocked": [
+      "Nova",
+      "Fizzgig"
+    ],
+    "palette": [
+      "plum-black",
+      "deep-violet",
+      "electric-purple",
+      "hot-pink",
+      "atomic-gold"
+    ],
+    "motifs": [
+      "stars",
+      "sparkles",
+      "orbit-rings",
+      "bold-outlines"
+    ]
+  },
+  "intro": {
+    "targetDurationSeconds": 7,
+    "skippable": true,
+    "sequence": [
+      "fade-from-black",
+      "violet-spark-ring",
+      "nova-entry",
+      "fizzgig-orbit-draw",
+      "title-reveal",
+      "transition-to-menu"
+    ],
+    "disclaimer": "Not affiliated with Newgrounds and FNF team."
+  },
+  "mainMenu": {
+    "entries": [
+      "story-mode",
+      "freeplay",
+      "settings",
+      "credits"
+    ],
+    "selectedFeedback": [
+      "highlight",
+      "small-motion-response",
+      "ui-scroll"
+    ],
+    "confirmSound": "ui-confirm",
+    "backSound": "ui-back"
+  },
+  "storyMode": {
+    "initialLevel": "midnight-fuse",
+    "difficultyOptions": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "showBestScoreWhenAvailable": true
+  },
+  "freeplay": {
+    "scrollable": true,
+    "difficultyOptions": [
+      "easy",
+      "normal",
+      "hard"
+    ],
+    "showOnlyPlayableSongs": true
+  },
+  "settings": {
+    "useEngineSettings": true,
+    "decorativeUnwiredControlsAllowed": false,
+    "categories": [
+      "audio",
+      "scrolling",
+      "controls",
+      "accessibility"
+    ]
+  },
+  "credits": {
+    "scrollable": true,
+    "groups": [
+      "original-game",
+      "midnight-fuse-team",
+      "music-and-audio",
+      "fonts-and-assets",
+      "special-thanks"
+    ],
+    "allowUnconfirmedNames": false
+  },
+  "audio": {
+    "cues": [
+      "ui-scroll",
+      "ui-confirm",
+      "ui-back",
+      "ui-cancel",
+      "ui-transition",
+      "intro-sting",
+      "menu-music"
+    ],
+    "respectEngineVolumeSettings": true
+  },
+  "input": {
+    "keyboard": {
+      "navigate": [
+        "arrows",
+        "WASD"
+      ],
+      "confirm": "Enter",
+      "back": "Escape"
+    },
+    "controller": {
+      "navigate": [
+        "dpad",
+        "left-stick"
+      ],
+      "useEngineConfirmBackMapping": true
+    },
+    "touch": {
+      "tapTargets": "large",
+      "listDragScroll": true,
+      "hoverRequired": false
+    }
+  },
+  "implementation": {
+    "target": "official-vslice",
+    "htmlIsReferenceOnly": true,
+    "preloadScriptedStateAssets": true
+  }
+}
