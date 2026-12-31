@@ -21,32 +21,31 @@ An in-development Friday Night Funkin' V-Slice community mod.
 - Easy, Normal and Hard chart note sets converted from the preserved 132 BPM source patterns.
 - A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
 - A chart-synchronised synthetic vocal stem, encoded as `Voices.ogg` by GitHub Actions. Player-side and opponent-side notes use distinct vowel-like synth timbres; these are placeholder vocals, not final recorded character performances.
-- A separate FNFC Chart Editor playtest package with a root-level `manifest.json`.
 - A first V-Slice stage definition (`midnight-fuse-stage`) with a layered neon-rooftop blockout, parallax layers, platform accents, and Nova/Fizzgig staging positions.
-- V-Slice 1.0.2 Sparrow character definitions for Nova and Fizzgig, with transparent PNG atlases generated from the approved character reference during CI.
-- Initial idle and four directional animation entries so both characters can be loaded in-game. These are one-pose placeholders: all five entries currently reference the same source pose; proper singing and idle frame sequences remain to be drawn.
-- Automated checks for song metadata, level registration, chart note lanes/timestamps, and FNFC archive contents.
-- Separate ZIP artifacts for the installable mod folder and Chart Editor playtest file.
+- V-Slice 1.0.2 Sparrow character definitions for Nova and Fizzgig, with transparent PNG atlases generated from the exact approved GitHub reference image during CI.
+- Initial idle and four directional animation entries. The current generated poses preserve the approved character artwork but use procedural movement accents; dedicated drawn singing poses remain unfinished.
+- Automated checks for song metadata, level registration, chart note lanes/timestamps, and packaged character/audio files.
+- One GitHub Actions artifact containing the installable mod folder. The downloaded artifact ZIP is the mod package; there are no separate chart-editor or source-snapshot downloads.
 
-**Still in development:** full Nova/Fizzgig idle and singing frame sequences, final painted stage art and animated props, final character voice performances, intro sequence, and replacement menu UI. The current character atlases are first-pass cutouts from the approved single-pose reference, not finished animation sheets. The current stage is a geometric blockout using native V-Slice stage props. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
+**Still in development:** full Nova/Fizzgig idle and singing frame sequences, final painted stage art and animated props, final character voice performances, intro sequence, and replacement menu UI. The current stage is a geometric blockout using native V-Slice stage props. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
 
-## Choose the correct download
+## Download the mod
 
-Open a successful run under [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions). It produces two different packages:
+1. Open [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions).
+2. Open the newest successful **Midnight Fuse - Validate and Package** run.
+3. Download the single artifact named **Midnight-Fuse-Mod**.
+4. Extract that ZIP once. It contains the `midnight-fuse/` mod folder directly.
+5. Copy the whole `midnight-fuse` folder into the game's `mods` folder.
 
-- **`midnight-fuse-chart-fnfc-<commit>`** — the `.fnfc` file for the game's Chart Editor/playtest flow. Use this when you want to open the chart file. It contains `manifest.json` at the archive root.
-- **`midnight-fuse-mod-<commit>`** — the mod folder ZIP for installing through the game's mod system. Do **not** open this ZIP in the Chart Editor; extract it and install the folder as described below.
+There is no separate Chart Editor file or source-snapshot artifact to choose from anymore.
 
-If the Chart Editor reports **“Could not locate manifest”**, make sure you downloaded the `midnight-fuse-chart-fnfc` artifact from the newest successful run, not an older chart export or the mod ZIP.
+## Installing the mod on Android
 
-## Installing the mod folder on Android
-
-1. Download the `midnight-fuse-mod-<commit>` artifact from a successful Actions run.
-2. Extract the ZIP; it contains a folder named `midnight-fuse`.
-3. In Friday Night Funkin', open **Options → Open Data Folder**.
-4. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
-5. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
-6. Fully close and reopen the game, then check the mod list.
+1. Download and extract **Midnight-Fuse-Mod**.
+2. In Friday Night Funkin', open **Options → Open Data Folder**.
+3. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
+4. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
+5. Fully close and reopen the game, then check the mod list.
 
 If **Open Data Folder** is unavailable in your build, don't guess a storage path; check the installation-specific instructions before moving files.
 
