@@ -12,13 +12,12 @@ random.seed(21)
 
 def main():
     img = Image.new("RGBA", (W, H))
-    pixels = img.load()
     top, bottom = (12, 8, 25), (43, 18, 62)
+    # Paste one solid scanline per row instead of assigning 2.3 million pixels in Python.
     for y in range(H):
         t = y / (H - 1)
         color = tuple(round(top[i] * (1-t) + bottom[i] * t) for i in range(3)) + (255,)
-        for x in range(W):
-            pixels[x, y] = color
+        img.paste(Image.new("RGBA", (W, 1), color), (0, y))
 
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
