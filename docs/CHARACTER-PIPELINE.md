@@ -4,10 +4,10 @@ This project targets the official Friday Night Funkin' V-Slice mod format.
 
 ## Character production stages
 
-1. **Design lock** — approve front/three-quarter silhouette, palette, outfit, face and stage scale for Nova and Fizzgig.
+1. **Design lock** — use the approved Nova and Fizzgig reference sheet in `assets/characters/character-reference.png`.
 2. **Pose sheet** — draw neutral/idle plus LEFT, DOWN, UP and RIGHT singing poses. Check silhouette and readability at gameplay size.
-3. **Frame animation** — create multiple frames for idle/dance and each singing direction; add hold/release timing where needed.
-4. **Atlas export** — pack transparent PNG frames and matching Sparrow XML (or the atlas format supported by the selected game build).
+3. **Frame animation** — build multiple frames for idle/dance and each singing direction; add hold/release timing where needed.
+4. **Atlas export** — pack transparent PNG frames and matching Sparrow XML.
 5. **Character definition** — author the V-Slice character JSON with animation names, frame prefixes, offsets, camera offsets, scale and dance behaviour.
 6. **In-game verification** — test alignment, animation switching, note ownership and camera framing in the target game build.
 
@@ -22,4 +22,4 @@ This project targets the official Friday Night Funkin' V-Slice mod format.
 
 ## Current state
 
-No approved character reference sheet has been committed yet. Do not invent final character appearance from names alone. The HTML prototype is the reference for the song and presentation; the character designs need to be recovered/confirmed before final sprite production.
+The approved reference sheet is committed. The atlas generator now creates four-frame idle loops and two-frame directional motion passes for Nova and Fizzgig. These are real animated atlas frames made from the approved art, but the directional passes are procedural movement accents rather than finished hand-drawn singing poses. The next art pass should replace those directional accents with dedicated pose drawings while preserving the same animation prefixes and pivots.
