@@ -3,49 +3,19 @@
   "name": "Fizzgig",
   "renderType": "sparrow",
   "assetPath": "characters/fizzgig",
+  "healthIcon": { "id": "fizzgig", "shouldBop": true, "scale": 1 },
   "scale": 1,
-  "offsets": [
-    0,
-    0
-  ],
-  "cameraOffsets": [
-    100,
-    -100
-  ],
+  "offsets": [0, 0],
+  "cameraOffsets": [100, -100],
   "isPixel": false,
   "danceEvery": 1,
   "singTime": 1,
   "startingAnimation": "idle",
   "animations": [
-    {
-      "name": "idle",
-      "prefix": "idle",
-      "looped": true,
-      "frameRate": 10
-    },
-    {
-      "name": "singLEFT",
-      "prefix": "singLEFT",
-      "looped": false,
-      "frameRate": 12
-    },
-    {
-      "name": "singDOWN",
-      "prefix": "singDOWN",
-      "looped": false,
-      "frameRate": 12
-    },
-    {
-      "name": "singUP",
-      "prefix": "singUP",
-      "looped": false,
-      "frameRate": 12
-    },
-    {
-      "name": "singRIGHT",
-      "prefix": "singRIGHT",
-      "looped": false,
-      "frameRate": 12
-    }
+    { "name": "idle", "prefix": "idle", "looped": true, "frameRate": 10 },
+    { "name": "singLEFT", "prefix": "singLEFT", "looped": false, "frameRate": 12 },
+    { "name": "singDOWN", "prefix": "singDOWN", "looped": false, "frameRate": 12 },
+    { "name": "singUP", "prefix": "singUP", "looped": false, "frameRate": 12 },
+    { "name": "singRIGHT", "prefix": "singRIGHT", "looped": false, "frameRate": 12 }
   ]
 }
