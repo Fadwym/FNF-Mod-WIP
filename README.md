@@ -9,9 +9,9 @@ An in-development Friday Night Funkin' V-Slice community mod.
 **Repair build in progress. Do not treat generated packages as a finished Alpha 1.0 release.**
 
 Currently present:
-- V-Slice mod metadata, one registered song/level, chart data, and a custom stage definition.
-- The shared **Unstuck** music track, encoded as the V-Slice instrumental.
-- An automatically generated beat/onset chart from that track; both Nova and Fizzgig receive synchronized notes over the same song. No separate character vocal stems are generated.
+- V-Slice mod metadata, two registered songs in the Week 1 level, chart data, and a custom stage definition.
+- The shared **Unstuck** track and **このゆびとまれ (Kono Yubi Tomare)**, both encoded as V-Slice instrumentals.
+- Automatically generated rhythm-aware charts for both tracks, with synchronized note timings for Nova and Fizzgig. No separate character vocal stems are generated.
 - Partial drawn Nova and Fizzgig animation imports.
 - Registered Nova and Fizzgig health icons generated from the approved character artwork.
 - Automated structural checks and a GitHub Actions packaging workflow.
@@ -22,7 +22,7 @@ Supplied drawn sheets are imported where available. Missing directions now use o
 
 ### Still unfinished
 
-- In-game verification and manual refinement of the automatically generated Unstuck chart.
+- In-game verification and manual refinement of the automatically generated charts for Unstuck and このゆびとまれ.
 - Story Mode dialogue, cutscenes, and a complete week presentation.
 - Dedicated losing expressions for the health icons.
 - Final drawn poses for every idle and singing direction.
