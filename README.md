@@ -13,27 +13,35 @@ An in-development Friday Night Funkin' V-Slice community mod.
 
 ## Development status
 
-**Mod version: Alpha 1.0** — first menu and presentation milestone. The Alpha 1.0 target includes the intro, main menu, Story Mode, Freeplay, Settings, Credits, UI transitions, and sound effects. This is a development target, not a claim that those features are already playable.
+**Mod version: Alpha 1.0.** The target includes the intro, main menu, Story Mode, Freeplay, Settings, Credits, UI transitions, and sound effects.
 
-**Current build:** project validation and mod-folder ZIP packaging are configured. The current archive is an early scaffold containing mod metadata; it is not yet a playable release. Song audio, chart data, character atlases and the in-game presentation still need to be implemented.
+**Implemented in the current development build:**
+- V-Slice mod metadata and Story Mode level registration.
+- Midnight Fuse song metadata and V-Slice chart data.
+- Easy, Normal and Hard chart note sets converted from the preserved 132 BPM source patterns.
+- A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
+- Automated checks for the song metadata, level registration, chart note lanes and timestamps.
+- A ZIP artifact containing the installable mod folder.
 
-## Installing a future test build on Android
+**Still in development:** custom Nova/Fizzgig in-game sprite atlases and animations, final stage art, vocals, intro sequence, and replacement menu UI. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
 
-1. Download the `midnight-fuse-mod-<commit>.zip` artifact from a successful GitHub Actions run.
-2. Extract the ZIP. It should produce one folder named `midnight-fuse`.
-3. Open Friday Night Funkin' and go to **Options → Open Data Folder**.
-4. Open the `mods` folder inside the game data folder.
-5. Copy the whole `midnight-fuse` folder into `mods`. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`, not buried in another folder.
-6. Fully close and reopen the game, then check its mod list.
+## Installing a test build on Android
 
-If **Open Data Folder** is unavailable in your build, don't guess a storage path; tell us which FNF version/build you have and we'll check the correct route.
+1. Open a successful run under [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions).
+2. Download the `midnight-fuse-mod-<commit>` artifact.
+3. Extract the ZIP; it contains a folder named `midnight-fuse`.
+4. In Friday Night Funkin', open **Options → Open Data Folder**.
+5. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
+6. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
+7. Fully close and reopen the game, then check the mod list.
 
-## Planned structure
+If **Open Data Folder** is unavailable in your build, don't guess a storage path; check the installation-specific instructions before moving files.
 
-- `mods/midnight-fuse/` — installable V-Slice mod root and metadata.
-- `assets/` — original character art, animation atlases, stage art and audio sources.
-- `data/` — source chart and authoring definitions.
-- `scripts/` — generators and validation.
+## Project structure
+
+- `mods/midnight-fuse/` — installable V-Slice mod root, song data, level data and generated audio.
+- `data/` — engine-neutral authoring definitions and preserved source chart.
+- `scripts/` — audio generation and project validation.
 - `.github/workflows/` — automated checks and packaging.
 
 No base-game files are bundled here. Game assets are expected to be supplied by the user's licensed game installation or added under the permissions described by their respective owners.
