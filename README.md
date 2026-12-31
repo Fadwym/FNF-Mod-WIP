@@ -22,11 +22,13 @@ An in-development Friday Night Funkin' V-Slice community mod.
 - A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
 - A chart-synchronised synthetic vocal stem, encoded as `Voices.ogg` by GitHub Actions. Player-side and opponent-side notes use distinct vowel-like synth timbres; these are placeholder vocals, not final recorded character performances.
 - A separate FNFC Chart Editor playtest package with a root-level `manifest.json`.
-- A first V-Slice stage definition (`midnight-fuse-stage`) with a layered neon-rooftop blockout, parallax layers, platform accents, and character staging positions.
+- A first V-Slice stage definition (`midnight-fuse-stage`) with a layered neon-rooftop blockout, parallax layers, platform accents, and Nova/Fizzgig staging positions.
+- V-Slice 1.0.2 Sparrow character definitions for Nova and Fizzgig, with transparent PNG atlases generated from the approved character reference during CI.
+- Initial idle and four directional animation entries so both characters can be loaded in-game. These are one-pose placeholders: all five entries currently reference the same source pose; proper singing and idle frame sequences remain to be drawn.
 - Automated checks for song metadata, level registration, chart note lanes/timestamps, and FNFC archive contents.
 - Separate ZIP artifacts for the installable mod folder and Chart Editor playtest file.
 
-**Still in development:** custom Nova/Fizzgig in-game sprite atlases and animations, final painted stage art and animated props, final character voice performances, intro sequence, and replacement menu UI. The current stage is a geometric blockout using native V-Slice stage props. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
+**Still in development:** full Nova/Fizzgig idle and singing frame sequences, final painted stage art and animated props, final character voice performances, intro sequence, and replacement menu UI. The current character atlases are first-pass cutouts from the approved single-pose reference, not finished animation sheets. The current stage is a geometric blockout using native V-Slice stage props. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
 
 ## Choose the correct download
 
