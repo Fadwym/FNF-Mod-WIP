@@ -62,7 +62,8 @@ def main():
     check_json_files()
     check_song()
     for path in (ROOT / "README.md", ROOT / ".github/workflows/build.yml",
-                 ROOT / "scripts/generate_instrumental.py"):
+                 ROOT / "scripts/generate_instrumental.py",
+                 ROOT / "scripts/generate_vocals.py"):
         if not path.is_file():
             ERRORS.append(f"Missing required file: {path.relative_to(ROOT)}")
     if ERRORS:
