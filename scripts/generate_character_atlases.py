@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "5a820dd2-eb90-4996-b182-971aee1efe38.png"
 OUT = ROOT / "mods/midnight-fuse/images/characters"
 W, H = 512, 640
+ATLAS_COLUMNS, ATLAS_ROWS = 4, 8
 GX, GY = 8, 10
 
 
@@ -83,13 +84,17 @@ def build_atlas(source, box, name):
     frames = make_frames(base, "idle")
     for prefix in ("singLEFT", "singDOWN", "singUP", "singRIGHT"):
         frames.extend(make_frames(base, prefix))
-    atlas = Image.new("RGBA", (W, H*len(frames)), (0,0,0,0))
+    if len(frames) > ATLAS_COLUMNS * ATLAS_ROWS:
+        raise RuntimeError(f"{name} has too many frames for the atlas grid")
+    # Compact grid avoids a 20,480px vertical texture on mobile GPUs.
+    atlas = Image.new("RGBA", (W*ATLAS_COLUMNS, H*ATLAS_ROWS), (0,0,0,0))
     root = ET.Element("TextureAtlas", imagePath=f"{name}.png")
     for i, (frame_name, image) in enumerate(frames):
-        y = i*H
-        atlas.alpha_composite(image, (0,y))
+        x = (i % ATLAS_COLUMNS) * W
+        y = (i // ATLAS_COLUMNS) * H
+        atlas.alpha_composite(image, (x,y))
         ET.SubElement(root, "SubTexture", {
-            "name":frame_name, "x":"0", "y":str(y),
+            "name":frame_name, "x":str(x), "y":str(y),
             "width":str(W), "height":str(H)})
     OUT.mkdir(parents=True, exist_ok=True)
     atlas.save(OUT/f"{name}.png", optimize=True)
