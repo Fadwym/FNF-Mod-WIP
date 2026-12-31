@@ -1,0 +1,51 @@
+{
+  "version": "1.0.2",
+  "name": "Fizzgig",
+  "renderType": "sparrow",
+  "assetPath": "characters/fizzgig",
+  "scale": 1,
+  "offsets": [
+    0,
+    0
+  ],
+  "cameraOffsets": [
+    0,
+    0
+  ],
+  "isPixel": false,
+  "danceEvery": 1,
+  "singTime": 1,
+  "startingAnimation": "idle",
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "idle",
+      "looped": true,
+      "frameRate": 24
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "singLEFT",
+      "looped": false,
+      "frameRate": 24
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "singDOWN",
+      "looped": false,
+      "frameRate": 24
+    },
+    {
+      "name": "singUP",
+      "prefix": "singUP",
+      "looped": false,
+      "frameRate": 24
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "singRIGHT",
+      "looped": false,
+      "frameRate": 24
+    }
+  ]
+}
