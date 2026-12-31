@@ -21,7 +21,7 @@
       "name": "idle",
       "prefix": "idle",
       "looped": true,
-      "frameRate": 8
+      "frameRate": 10
     },
     {
       "name": "singLEFT",
