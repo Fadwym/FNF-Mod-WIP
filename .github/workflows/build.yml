@@ -35,8 +35,6 @@ jobs:
         run: python scripts/import_animation_sheets.py
       - name: Generate Nova and Fizzgig health icons
         run: python scripts/generate_health_icons.py
-      - name: Validate project definitions
-        run: python scripts/validate_project.py
       - name: Install audio encoder
         run: |
           sudo apt-get update
@@ -45,6 +43,8 @@ jobs:
         run: |
           python scripts/chart_unstuck.py --audio "audio-source/Unstuck.mp3" --song-id "midnight-fuse" --song-name "Unstuck" --artist "Unstuck"
           python scripts/chart_unstuck.py --audio "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" --song-id "kono-yubi-tomare" --song-name "このゆびとまれ" --artist "LonePi feat. 重音テト & 花隈千冬"
+      - name: Validate project definitions and both generated charts
+        run: python scripts/validate_project.py
       - name: Encode both shared tracks for V-Slice
         run: |
           mkdir -p mods/midnight-fuse/songs/midnight-fuse mods/midnight-fuse/songs/kono-yubi-tomare
