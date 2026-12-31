@@ -6,38 +6,35 @@ An in-development Friday Night Funkin' V-Slice community mod.
 
 ## Project goals
 
-- Convert the existing Midnight Fuse prototype into a real V-Slice mod.
-- Create original characters Nova and Fizzgig, including complete animation frame sets.
-- Build the song chart, instrumental/vocal audio, stage, HUD presentation and scripted effects.
-- Package and validate the mod with GitHub Actions.
+- Build Midnight Fuse as a V-Slice mod.
+- Preserve the approved Nova and Fizzgig character designs.
+- Create the song, chart, stage, menu experience, and original UI presentation.
+- Validate and package the mod automatically with GitHub Actions.
 
 ## Development status
 
-**Mod version: Alpha 1.0.** The target includes the intro, main menu, Story Mode, Freeplay, Settings, Credits, UI transitions, and sound effects.
+**Mod version: Alpha 1.0 in development.**
 
 **Implemented in the current development build:**
 - V-Slice mod metadata and Story Mode level registration.
-- Midnight Fuse song metadata and V-Slice chart data.
-- Easy, Normal and Hard chart note sets converted from the preserved 132 BPM source patterns.
-- A generated original instrumental, encoded as `Inst.ogg` by GitHub Actions.
-- A chart-synchronised synthetic vocal stem, encoded as `Voices.ogg` by GitHub Actions. Player-side and opponent-side notes use distinct vowel-like synth timbres; these are placeholder vocals, not final recorded character performances.
-- A first V-Slice stage definition (`midnight-fuse-stage`) with a layered neon-rooftop blockout, parallax layers, platform accents, and Nova/Fizzgig staging positions.
-- V-Slice 1.0.2 Sparrow character definitions for Nova and Fizzgig, with transparent PNG atlases generated from the exact approved GitHub reference image during CI.
-- Initial idle and four directional animation entries. The current generated poses preserve the approved character artwork but use procedural movement accents; dedicated drawn singing poses remain unfinished.
-- Automated checks for song metadata, level registration, chart note lanes/timestamps, and packaged character/audio files.
-- One GitHub Actions artifact containing the installable mod folder. The downloaded artifact ZIP is the mod package; there are no separate chart-editor or source-snapshot downloads.
+- Midnight Fuse song metadata and Easy, Normal, and Hard chart data.
+- Generated original instrumental and chart-synchronised synthetic placeholder vocals.
+- Neon Rooftop stage background and character staging positions.
+- Nova and Fizzgig Sparrow character definitions and generated atlas files based on the exact approved reference image.
+- Automated checks for song data, stage layering, chart data, and generated character atlas/XML consistency.
+- A single GitHub Actions artifact containing the installable mod folder.
 
-**Still in development:** full Nova/Fizzgig idle and singing frame sequences, final painted stage art and animated props, final character voice performances, intro sequence, and replacement menu UI. The current stage is a geometric blockout using native V-Slice stage props. The song currently uses base-game character/stage identifiers as temporary compatibility placeholders. This build is a playable-song test target, not the finished Alpha 1.0 menu release.
+**Important animation note:** the current character atlas is a procedural integration placeholder made by spatially deforming the approved flattened illustration. It is not a hand-drawn animation pass and does not independently articulate limbs. The final idle and singing poses still need layered artwork or separately drawn frames. The approved character source is `5a820dd2-eb90-4996-b182-971aee1efe38.png`.
+
+**Still missing or unfinished:** custom intro and menu states, custom Freeplay presentation, Story Mode artwork, Settings and Credits screens, UI sound effects, final hand-drawn character animation, final recorded character vocals, and in-game verification of the latest stage/art package. The current build is a playable-song integration target, not the finished Alpha 1.0 menu release.
 
 ## Download the mod
 
 1. Open [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions).
 2. Open the newest successful **Midnight Fuse - Validate and Package** run.
-3. Download the single artifact named **Midnight-Fuse-Mod**.
+3. Download the artifact named **Midnight-Fuse-Mod**.
 4. Extract that ZIP once. It contains the `midnight-fuse/` mod folder directly.
 5. Copy the whole `midnight-fuse` folder into the game's `mods` folder.
-
-There is no separate Chart Editor file or source-snapshot artifact to choose from anymore.
 
 ## Installing the mod on Android
 
@@ -51,9 +48,9 @@ If **Open Data Folder** is unavailable in your build, don't guess a storage path
 
 ## Project structure
 
-- `mods/midnight-fuse/` — installable V-Slice mod root, song data, level data and generated audio.
+- `mods/midnight-fuse/` — installable V-Slice mod root, song data, level data, stage art, and generated audio.
 - `data/` — engine-neutral authoring definitions and preserved source chart.
-- `scripts/` — audio generation and project validation.
+- `scripts/` — asset generation and project validation.
 - `.github/workflows/` — automated checks and packaging.
 
 No base-game files are bundled here. Game assets are expected to be supplied by the user's licensed game installation or added under the permissions described by their respective owners.
