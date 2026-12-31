@@ -9,8 +9,8 @@
     0
   ],
   "cameraOffsets": [
-    0,
-    0
+    100,
+    -100
   ],
   "isPixel": false,
   "danceEvery": 1,
@@ -21,31 +21,31 @@
       "name": "idle",
       "prefix": "idle",
       "looped": true,
-      "frameRate": 24
+      "frameRate": 8
     },
     {
       "name": "singLEFT",
       "prefix": "singLEFT",
       "looped": false,
-      "frameRate": 24
+      "frameRate": 12
     },
     {
       "name": "singDOWN",
       "prefix": "singDOWN",
       "looped": false,
-      "frameRate": 24
+      "frameRate": 12
     },
     {
       "name": "singUP",
       "prefix": "singUP",
       "looped": false,
-      "frameRate": 24
+      "frameRate": 12
     },
     {
       "name": "singRIGHT",
       "prefix": "singRIGHT",
       "looped": false,
-      "frameRate": 24
+      "frameRate": 12
     }
   ]
 }
