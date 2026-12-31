@@ -5,6 +5,7 @@ import json
 import struct
 import sys
 import xml.etree.ElementTree as ET
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "mods" / "midnight-fuse"
@@ -40,16 +41,24 @@ def check_character_atlas(character, char_data):
         return
 
     try:
-        with image_path.open("rb") as image_file:
-            header = image_file.read(24)
-        if header[:8] != bytes.fromhex("89504e470d0a1a0a"):
-            raise ValueError("not a PNG file")
-        width, height = struct.unpack(">II", header[16:24])
-        if width != 512 or height != 20480:
-            ERRORS.append(f"{character} atlas must be 512x20480 (32 consistent 512x640 frames), got {width}x{height}.")
+        with Image.open(image_path) as atlas_image:
+            width, height = atlas_image.size
+            if atlas_image.mode != "RGBA":
+                ERRORS.append(f"{character} atlas must use RGBA transparency, got {atlas_image.mode}.")
+        if width != 2048 or height != 5120:
+            ERRORS.append(f"{character} atlas must be 2048x5120 (32 frames in a 4x8 grid), got {width}x{height}.")
 
         root = ET.parse(xml_path).getroot()
-        actual = {node.attrib.get("name") for node in root.findall("SubTexture")}
+        nodes = root.findall("SubTexture")
+        actual = {node.attrib.get("name") for node in nodes}
+        for node in nodes:
+            try:
+                x, y = int(node.attrib["x"]), int(node.attrib["y"])
+                fw, fh = int(node.attrib["width"]), int(node.attrib["height"])
+                if fw != 512 or fh != 640 or x < 0 or y < 0 or x + fw > width or y + fh > height:
+                    ERRORS.append(f"{character} frame {node.attrib.get('name')} has invalid bounds.")
+            except (KeyError, ValueError):
+                ERRORS.append(f"{character} frame {node.attrib.get('name')} has invalid Sparrow coordinates.")
         expected = {f"idle{i:04d}" for i in range(8)}
         for direction in DIRECTIONS:
             expected.update(f"{direction}{i:04d}" for i in range(6))
