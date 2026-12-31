@@ -46,6 +46,13 @@ def check_song():
     for role in ("bf", "dad", "gf"):
         if role not in stage_characters:
             ERRORS.append(f"Midnight Fuse stage is missing required V-Slice character role: {role}.")
+    if stage_characters.get("gf", {}).get("zIndex", 0) >= min(
+            stage_characters.get("bf", {}).get("zIndex", 0),
+            stage_characters.get("dad", {}).get("zIndex", 0)):
+        ERRORS.append("Girlfriend must render behind Nova and Fizzgig on this stage.")
+    stage_props = stage.get("props", [])
+    if len(stage_props) != 1 or stage_props[0].get("assetPath") != "stages/neon-rooftop":
+        ERRORS.append("Stage must use the generated neon-rooftop background instead of placeholder color bars.")
     song_characters = meta.get("playData", {}).get("characters", {})
     if song_characters.get("player") == "nova" and "bf" not in stage_characters:
         ERRORS.append("Nova is the player character but the stage has no bf position.")
