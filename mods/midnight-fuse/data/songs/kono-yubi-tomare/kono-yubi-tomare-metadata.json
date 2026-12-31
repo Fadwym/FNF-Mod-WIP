@@ -1,0 +1,36 @@
+{
+  "version": "2.2.4",
+  "songName": "このゆびとまれ",
+  "artist": "LonePi feat. 重音テト & 花隈千冬",
+  "charter": "Fadwym",
+  "timeFormat": "ms",
+  "timeChanges": [
+    {
+      "t": 0,
+      "bpm": 120,
+      "n": 4,
+      "d": 4,
+      "bt": [4, 4, 4, 4]
+    }
+  ],
+  "playData": {
+    "songVariations": [],
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "nova",
+      "girlfriend": "gf",
+      "opponent": "fizzgig",
+      "instrumental": ""
+    },
+    "stage": "midnight-fuse-stage",
+    "noteStyle": "normal",
+    "ratings": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 3
+    },
+    "previewStart": 0,
+    "previewEnd": 20000
+  },
+  "generatedBy": "Midnight Fuse rhythm-aware audio chart converter"
+}
