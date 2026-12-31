@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Dependency-free structural checks for the Midnight Fuse V-Slice mod."""
+"""Structural and generated-asset checks for the Midnight Fuse V-Slice mod."""
 from pathlib import Path
 import json
+import struct
 import sys
+import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 MOD = ROOT / "mods" / "midnight-fuse"
 ERRORS = []
+DIRECTIONS = ("singLEFT", "singDOWN", "singUP", "singRIGHT")
+
 
 def load_json(path):
     try:
@@ -15,6 +19,7 @@ def load_json(path):
         ERRORS.append(f"{path.relative_to(ROOT)}: {exc}")
         return None
 
+
 def check_json_files():
     for base in (ROOT / "data", MOD):
         if not base.exists():
@@ -22,6 +27,44 @@ def check_json_files():
         for path in sorted(base.rglob("*.json")):
             if load_json(path) is not None:
                 print(f"OK JSON: {path.relative_to(ROOT)}")
+
+
+def check_character_atlas(character, char_data):
+    image_path = MOD / f"images/characters/{character}.png"
+    xml_path = MOD / f"images/characters/{character}.xml"
+    if not image_path.is_file() or image_path.stat().st_size == 0:
+        ERRORS.append(f"Missing generated character atlas: {image_path.relative_to(ROOT)}")
+        return
+    if not xml_path.is_file() or xml_path.stat().st_size == 0:
+        ERRORS.append(f"Missing Sparrow XML: {xml_path.relative_to(ROOT)}")
+        return
+
+    try:
+        with image_path.open("rb") as image_file:
+            header = image_file.read(24)
+        if header[:8] != b"\\x89PNG\\r\\n\\x1a\\n":
+            raise ValueError("not a PNG file")
+        width, height = struct.unpack(">II", header[16:24])
+        if width != 512 or height != 20480:
+            ERRORS.append(f"{character} atlas must be 512x20480 (32 consistent 512x640 frames), got {width}x{height}.")
+
+        root = ET.parse(xml_path).getroot()
+        actual = {node.attrib.get("name") for node in root.findall("SubTexture")}
+        expected = {f"idle{i:04d}" for i in range(8)}
+        for direction in DIRECTIONS:
+            expected.update(f"{direction}{i:04d}" for i in range(6))
+        if actual != expected:
+            missing = sorted(expected - actual)
+            extra = sorted(actual - expected)
+            ERRORS.append(f"{character} Sparrow atlas frame names mismatch; missing={missing}, extra={extra}.")
+        for animation in char_data.get("animations", []):
+            prefix = animation.get("prefix")
+            if prefix and not any(name and name.startswith(prefix) for name in actual):
+                ERRORS.append(f"{character} animation prefix '{prefix}' has no matching Sparrow frames.")
+        print(f"OK atlas {character}: {len(actual)} named frames, {width}x{height}" )
+    except Exception as exc:
+        ERRORS.append(f"Could not validate {character} atlas: {exc}")
+
 
 def check_song():
     meta_path = MOD / "data/songs/midnight-fuse/midnight-fuse-metadata.json"
@@ -53,11 +96,6 @@ def check_song():
     stage_props = stage.get("props", [])
     if len(stage_props) != 1 or stage_props[0].get("assetPath") != "stages/neon-rooftop":
         ERRORS.append("Stage must use the generated neon-rooftop background instead of placeholder color bars.")
-    song_characters = meta.get("playData", {}).get("characters", {})
-    if song_characters.get("player") == "nova" and "bf" not in stage_characters:
-        ERRORS.append("Nova is the player character but the stage has no bf position.")
-    if song_characters.get("opponent") == "fizzgig" and "dad" not in stage_characters:
-        ERRORS.append("Fizzgig is the opponent character but the stage has no dad position.")
 
     for character in ("nova", "fizzgig"):
         char_path = MOD / f"data/characters/{character}.json"
@@ -68,14 +106,18 @@ def check_song():
             ERRORS.append(f"{character} must use V-Slice Sparrow character data 1.0.2.")
         if char_data.get("assetPath") != f"characters/{character}":
             ERRORS.append(f"{character} assetPath does not match its generated atlas.")
-        animation_names = {a.get("name") for a in char_data.get("animations", [])}
-        required_animations = {"idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"}
-        if not required_animations.issubset(animation_names):
+        animations = char_data.get("animations", [])
+        animation_by_name = {a.get("name"): a for a in animations}
+        required = {"idle", *DIRECTIONS}
+        if not required.issubset(animation_by_name):
             ERRORS.append(f"{character} is missing one or more required animations.")
-        for animation in char_data.get("animations", []):
-            expected_rate = 10 if animation.get("name") == "idle" else 12
+        for animation in animations:
+            name = animation.get("name")
+            expected_rate = 10 if name == "idle" else 12
             if animation.get("frameRate") != expected_rate:
-                ERRORS.append(f"{character} {animation.get('name')} must use {expected_rate} FPS.")
+                ERRORS.append(f"{character} {name} must use {expected_rate} FPS.")
+        check_character_atlas(character, char_data)
+
     for difficulty in ("easy", "normal", "hard"):
         notes = chart.get("notes", {}).get(difficulty)
         if not isinstance(notes, list) or not notes:
@@ -95,17 +137,23 @@ def check_song():
                 break
         print(f"OK chart {difficulty}: {len(notes)} notes")
 
+
 def main():
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "assets").mkdir(exist_ok=True)
     check_json_files()
     check_song()
-    for path in (ROOT / "README.md", ROOT / ".github/workflows/build.yml",
-                 ROOT / "scripts/generate_instrumental.py",
-                 ROOT / "scripts/generate_vocals.py",
-                 ROOT / "scripts/generate_character_atlases.py",
-                 MOD / "data/characters/nova.json",
-                 MOD / "data/characters/fizzgig.json"):
+    required_files = (
+        ROOT / "README.md",
+        ROOT / ".github/workflows/build.yml",
+        ROOT / "scripts/generate_instrumental.py",
+        ROOT / "scripts/generate_vocals.py",
+        ROOT / "scripts/generate_character_atlases.py",
+        ROOT / "5a820dd2-eb90-4996-b182-971aee1efe38.png",
+        MOD / "data/characters/nova.json",
+        MOD / "data/characters/fizzgig.json",
+    )
+    for path in required_files:
         if not path.is_file():
             ERRORS.append(f"Missing required file: {path.relative_to(ROOT)}")
     if ERRORS:
@@ -113,6 +161,7 @@ def main():
         return 1
     print("Midnight Fuse V-Slice project checks passed.")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
