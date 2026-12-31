@@ -16,15 +16,14 @@ SR = 22050
 HOP = 256
 FRAME = 2048
 
-# Approximate vowel prototypes (F1, F2 in Hz).  The requested game mapping is:
-# A -> UP, O -> DOWN, EE -> LEFT, half-O/AH -> RIGHT.
+# Approximate vowel prototypes (F1, F2 in Hz). Requested game mapping:
+# A -> UP, O -> DOWN, EE -> LEFT, short-I /ɪ/ -> RIGHT.
 VOWELS = {
     "A": (800.0, 1300.0, 2),
     "O": (500.0, 900.0, 1),
     "EE": (300.0, 2300.0, 0),
     "E": (450.0, 1900.0, 0),
-    "AH": (600.0, 1200.0, 3),
-    "HALF_O": (600.0, 1000.0, 3),
+    "I": (400.0, 1800.0, 3),
 }
 
 
