@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "name": "MIDNIGHT FUSE",
+  "titleAsset": "storymenu/titles/week1",
+  "background": "#21112F",
+  "songs": [
+    "midnight-fuse"
+  ],
+  "visible": true,
+  "props": []
+}
