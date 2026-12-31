@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Replace available placeholder animations with the supplied drawn frame sheets.
+"""Import approved drawn sheets and use a single stable pose where art is missing.
 
-Unprovided directions keep the existing generated fallback frames. Source sheets
-are preserved unchanged under assets/animation-source/.
+Missing directions deliberately repeat one centered idle frame. This avoids
+the old mesh-deformed whole-image animation that looked like a glitch.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MOD_IMAGES = ROOT / "mods/midnight-fuse/images/characters"
 SOURCE = ROOT / "assets/animation-source"
 FRAME_W, FRAME_H = 512, 640
-COLUMNS, ROWS = 7, 6  # 42 frames; both atlases remain below 4096px per side.
+COLUMNS, ROWS = 7, 6
 
 SHEETS = {
     "nova": {
@@ -27,21 +27,20 @@ SHEETS = {
     },
 }
 
+# Only these drawn sequences are trusted. Everything else uses one static pose.
+EXPECTED = {
+    "nova": {"idle": 12, "singLEFT": 6, "singDOWN": 6, "singUP": 8, "singRIGHT": 8},
+    "fizzgig": {"idle": 8, "singLEFT": 6, "singDOWN": 12, "singUP": 8, "singRIGHT": 8},
+}
 
 def transparent_cell(cell):
     cell = cell.convert("RGBA")
-    # Remove only the connected near-white sheet background.
-    for point in ((0, 0), (cell.width - 1, 0), (0, cell.height - 1)):
-        try:
-            ImageDraw.floodfill(cell, point, (255, 255, 255, 0), thresh=38)
-        except Exception:
-            pass
+    ImageDraw.floodfill(cell, (0, 0), (255, 255, 255, 0), thresh=38)
     alpha = cell.getchannel("A")
     bounds = alpha.getbbox()
     if not bounds:
         raise RuntimeError("An animation cell contains no visible character pixels.")
     return cell.crop(bounds)
-
 
 def read_sheet(relative_path, cols, rows):
     path = SOURCE / relative_path
@@ -55,11 +54,9 @@ def read_sheet(relative_path, cols, rows):
     for row in range(rows):
         for col in range(cols):
             cell = sheet.crop((col*cw, row*ch, (col+1)*cw, (row+1)*ch))
-            # The source sheets place frame numbers below the artwork.
             cell = cell.crop((0, 0, cw, int(ch * 0.86)))
             frames.append(transparent_cell(cell))
     return frames
-
 
 def fit_sequence(cells):
     max_w = max(im.width for im in cells)
@@ -74,42 +71,31 @@ def fit_sequence(cells):
         output.append(frame)
     return output
 
-
-def load_fallbacks(character):
-    image_path = MOD_IMAGES / f"{character}.png"
-    xml_path = MOD_IMAGES / f"{character}.xml"
-    atlas = Image.open(image_path).convert("RGBA")
-    root = ET.parse(xml_path).getroot()
-    result = {}
-    for node in root.findall("SubTexture"):
-        name = node.attrib["name"]
-        x, y = int(node.attrib["x"]), int(node.attrib["y"])
-        w, h = int(node.attrib["width"]), int(node.attrib["height"])
-        result[name] = atlas.crop((x, y, x+w, y+h))
-    return result
-
+def load_fallback_idle(character):
+    atlas = Image.open(MOD_IMAGES / f"{character}.png").convert("RGBA")
+    root = ET.parse(MOD_IMAGES / f"{character}.xml").getroot()
+    node = next((n for n in root.findall("SubTexture")
+                 if n.attrib.get("name") == "idle0000"), None)
+    if node is None:
+        raise RuntimeError(f"{character}: generated base atlas has no idle0000 frame")
+    x, y = int(node.attrib["x"]), int(node.attrib["y"])
+    w, h = int(node.attrib["width"]), int(node.attrib["height"])
+    return atlas.crop((x, y, x+w, y+h))
 
 def build(character):
-    fallback = load_fallbacks(character)
-    sequences = {}
-    for prefix in ("idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"):
-        existing = sorted(
-            ((name, frame) for name, frame in fallback.items()
-             if name.startswith(prefix)),
-            key=lambda item: int(item[0][len(prefix):])
-        )
-        sequences[prefix] = [frame for _, frame in existing]
-
+    static_pose = load_fallback_idle(character)
+    sequences = {prefix: [static_pose.copy() for _ in range(count)]
+                 for prefix, count in EXPECTED[character].items()}
     for prefix, (relative_path, cols, rows) in SHEETS.get(character, {}).items():
-        sequences[prefix] = fit_sequence(read_sheet(relative_path, cols, rows))
+        drawn = fit_sequence(read_sheet(relative_path, cols, rows))
+        if len(drawn) != EXPECTED[character][prefix]:
+            raise RuntimeError(f"{character} {prefix}: expected {EXPECTED[character][prefix]} drawn frames, got {len(drawn)}")
+        sequences[prefix] = drawn
 
     frames = []
-    for prefix in ("idle", "singLEFT", "singDOWN", "singUP", "singRIGHT"):
-        sequence = sequences[prefix]
-        if not sequence:
-            raise RuntimeError(f"{character} has no frames for {prefix}")
-        frames.extend((f"{prefix}{i:04d}", frame) for i, frame in enumerate(sequence))
-
+    for prefix, count in EXPECTED[character].items():
+        frames.extend((f"{prefix}{i:04d}", frame)
+                      for i, frame in enumerate(sequences[prefix]))
     if len(frames) > COLUMNS * ROWS:
         raise RuntimeError(f"{character} needs {len(frames)} frames; atlas capacity is {COLUMNS*ROWS}")
 
@@ -122,21 +108,16 @@ def build(character):
             "name": name, "x": str(x), "y": str(y),
             "width": str(FRAME_W), "height": str(FRAME_H)
         })
-
     atlas.save(MOD_IMAGES / f"{character}.png", optimize=True)
-    ET.ElementTree(root).write(
-        MOD_IMAGES / f"{character}.xml",
-        encoding="utf-8", xml_declaration=True
-    )
+    ET.ElementTree(root).write(MOD_IMAGES / f"{character}.xml",
+                               encoding="utf-8", xml_declaration=True)
     print(f"{character}: " + ", ".join(
-        f"{prefix}={len(sequences[prefix])}" for prefix in sequences
-    ) + f" ({len(frames)} frames, atlas {atlas.width}x{atlas.height})")
-
+        f"{prefix}={len(sequences[prefix])}" for prefix in EXPECTED[character]
+    ) + " (missing directions use a stable static pose)")
 
 def main():
     for character in ("nova", "fizzgig"):
         build(character)
-
 
 if __name__ == "__main__":
     main()
