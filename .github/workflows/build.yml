@@ -19,8 +19,14 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install image tooling
-        run: python -m pip install --upgrade Pillow
+      - name: Install image and audio analysis tooling
+        run: python -m pip install --upgrade Pillow librosa numpy
+      - name: Fetch Unstuck source track
+        uses: actions/checkout@v4
+        with:
+          repository: Fadwym/Example
+          ref: main
+          path: audio-source
       - name: Generate Midnight Fuse stage background
         run: python scripts/generate_stage_background.py
       - name: Generate Nova and Fizzgig character atlases
@@ -35,20 +41,19 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Generate original instrumental and chart-synchronised placeholder vocals
+      - name: Analyse Unstuck and generate shared beat chart
+        run: python scripts/chart_unstuck.py
+      - name: Encode shared Unstuck track for V-Slice
         run: |
-          python scripts/generate_instrumental.py
-          python scripts/generate_vocals.py
           mkdir -p mods/midnight-fuse/songs/midnight-fuse
-          ffmpeg -y -hide_banner -loglevel error -i dist/midnight-fuse-inst.wav -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
-          ffmpeg -y -hide_banner -loglevel error -i dist/midnight-fuse-voices.wav -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Voices.ogg
+          ffmpeg -y -hide_banner -loglevel error -i audio-source/Unstuck.mp3 -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
+          rm -f mods/midnight-fuse/songs/midnight-fuse/Voices.ogg
       - name: Prepare installable mod folder
         run: |
           mkdir -p dist/package
           cp -a mods/midnight-fuse dist/package/midnight-fuse
           test -s dist/package/midnight-fuse/_polymod_meta.json
           test -s dist/package/midnight-fuse/songs/midnight-fuse/Inst.ogg
-          test -s dist/package/midnight-fuse/songs/midnight-fuse/Voices.ogg
           test -s dist/package/midnight-fuse/images/characters/nova.png
           test -s dist/package/midnight-fuse/images/characters/fizzgig.png
           test -s dist/package/midnight-fuse/images/icons/icon-nova.png
