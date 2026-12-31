@@ -21,6 +21,18 @@ jobs:
           python-version: "3.12"
       - name: Validate project definitions
         run: python scripts/validate_project.py
+      - name: Package V-Slice mod folder
+        run: |
+          mkdir -p dist
+          cd mods
+          zip -r ../dist/midnight-fuse.zip midnight-fuse
+      - name: Upload installable mod folder archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: midnight-fuse-mod-${{ github.sha }}
+          path: dist/midnight-fuse.zip
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload source snapshot
         uses: actions/upload-artifact@v4
         with:
