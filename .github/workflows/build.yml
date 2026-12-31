@@ -36,67 +36,21 @@ jobs:
           mkdir -p mods/midnight-fuse/songs/midnight-fuse
           ffmpeg -y -hide_banner -loglevel error -i dist/midnight-fuse-inst.wav -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
           ffmpeg -y -hide_banner -loglevel error -i dist/midnight-fuse-voices.wav -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Voices.ogg
-      - name: Package V-Slice mod folder
+      - name: Prepare installable mod folder
         run: |
-          mkdir -p dist
-          cd mods
-          zip -r ../dist/midnight-fuse.zip midnight-fuse
-      - name: Build Chart Editor playtest file
-        run: |
-          mkdir -p dist/fnfc
-          cp mods/midnight-fuse/data/songs/midnight-fuse/midnight-fuse-metadata.json dist/fnfc/midnight-fuse-metadata.json
-          cp mods/midnight-fuse/data/songs/midnight-fuse/midnight-fuse-chart.json dist/fnfc/midnight-fuse-chart.json
-          cp mods/midnight-fuse/songs/midnight-fuse/Inst.ogg dist/fnfc/Inst.ogg
-          cp mods/midnight-fuse/songs/midnight-fuse/Voices.ogg dist/fnfc/Voices.ogg
-          printf '{\n  "version": "1.0.0",\n  "songId": "midnight-fuse"\n}\n' > dist/fnfc/manifest.json
-          test -s dist/fnfc/manifest.json
-          (cd dist/fnfc && zip -q -r ../midnight-fuse-chart.fnfc .)
-      - name: Verify FNFC archive structure
-        run: |
-          python - <<'PY'
-          import json
-          import zipfile
-
-          path = "dist/midnight-fuse-chart.fnfc"
-          with zipfile.ZipFile(path) as archive:
-              names = set(archive.namelist())
-              required = {
-                  "manifest.json",
-                  "midnight-fuse-metadata.json",
-                  "midnight-fuse-chart.json",
-                  "Inst.ogg",
-                  "Voices.ogg",
-              }
-              missing = required - names
-              if missing:
-                  raise SystemExit(f"FNFC archive is missing root entries: {sorted(missing)}")
-              manifest = json.loads(archive.read("manifest.json"))
-              if manifest.get("version") != "1.0.0" or manifest.get("songId") != "midnight-fuse":
-                  raise SystemExit(f"Invalid FNFC manifest: {manifest}")
-          print("FNFC archive verified: root manifest, song metadata, chart and instrumental are present.")
-          PY
-      - name: Upload installable mod folder archive
+          mkdir -p dist/package
+          cp -a mods/midnight-fuse dist/package/midnight-fuse
+          test -s dist/package/midnight-fuse/_polymod_meta.json
+          test -s dist/package/midnight-fuse/songs/midnight-fuse/Inst.ogg
+          test -s dist/package/midnight-fuse/songs/midnight-fuse/Voices.ogg
+          test -s dist/package/midnight-fuse/images/characters/nova.png
+          test -s dist/package/midnight-fuse/images/characters/fizzgig.png
+          echo "Installable mod folder prepared."
+      - name: Upload the single installable mod ZIP
         uses: actions/upload-artifact@v4
         with:
-          name: midnight-fuse-mod-${{ github.sha }}
-          path: dist/midnight-fuse.zip
+          name: Midnight-Fuse-Mod
+          path: dist/package/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 30
-      - name: Upload Chart Editor playtest file
-        uses: actions/upload-artifact@v4
-        with:
-          name: midnight-fuse-chart-fnfc-${{ github.sha }}
-          path: dist/midnight-fuse-chart.fnfc
-          if-no-files-found: error
-          retention-days: 30
-      - name: Upload source snapshot
-        uses: actions/upload-artifact@v4
-        with:
-          name: midnight-fuse-source-${{ github.sha }}
-          path: |
-            README.md
-            data/
-            assets/
-            scripts/
-          if-no-files-found: warn
-          retention-days: 14
