@@ -4,7 +4,7 @@
   "directory": "shared",
   "cameraZoom": 0.82,
   "characters": {
-    "nova": {
+    "bf": {
       "zIndex": 30,
       "position": [
         770,
@@ -16,7 +16,7 @@
         -100
       ]
     },
-    "fizzgig": {
+    "dad": {
       "zIndex": 30,
       "position": [
         120,
