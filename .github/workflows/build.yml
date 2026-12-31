@@ -25,15 +25,17 @@ jobs:
         run: python scripts/generate_stage_background.py
       - name: Generate Nova and Fizzgig character atlases
         run: python scripts/generate_character_atlases.py
-      - name: Import available drawn animation sheets
+      - name: Import drawn animations and stable missing-pose fallbacks
         run: python scripts/import_animation_sheets.py
+      - name: Generate Nova and Fizzgig health icons
+        run: python scripts/generate_health_icons.py
       - name: Validate project definitions
         run: python scripts/validate_project.py
       - name: Install audio encoder
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Generate original instrumental and chart-synced vocals
+      - name: Generate original instrumental and chart-synchronised placeholder vocals
         run: |
           python scripts/generate_instrumental.py
           python scripts/generate_vocals.py
@@ -49,6 +51,8 @@ jobs:
           test -s dist/package/midnight-fuse/songs/midnight-fuse/Voices.ogg
           test -s dist/package/midnight-fuse/images/characters/nova.png
           test -s dist/package/midnight-fuse/images/characters/fizzgig.png
+          test -s dist/package/midnight-fuse/images/icons/icon-nova.png
+          test -s dist/package/midnight-fuse/images/icons/icon-fizzgig.png
           test -s dist/package/midnight-fuse/images/stages/neon-rooftop.png
           echo "Installable mod folder prepared."
       - name: Upload the single installable mod ZIP
