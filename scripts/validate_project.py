@@ -42,9 +42,15 @@ def check_song():
         ERRORS.append("Midnight Fuse song must reference its custom stage.")
     if stage.get("version") != "1.0.2" or not stage.get("props"):
         ERRORS.append("Midnight Fuse stage must use stage data 1.0.2 and contain props.")
-    for character in ("nova", "fizzgig", "gf"):
-        if character not in stage.get("characters", {}):
-            ERRORS.append(f"Midnight Fuse stage is missing {character} positioning data.")
+    stage_characters = stage.get("characters", {})
+    for role in ("bf", "dad", "gf"):
+        if role not in stage_characters:
+            ERRORS.append(f"Midnight Fuse stage is missing required V-Slice character role: {role}.")
+    song_characters = meta.get("playData", {}).get("characters", {})
+    if song_characters.get("player") == "nova" and "bf" not in stage_characters:
+        ERRORS.append("Nova is the player character but the stage has no bf position.")
+    if song_characters.get("opponent") == "fizzgig" and "dad" not in stage_characters:
+        ERRORS.append("Fizzgig is the opponent character but the stage has no dad position.")
 
     for character in ("nova", "fizzgig"):
         char_path = MOD / f"data/characters/{character}.json"
