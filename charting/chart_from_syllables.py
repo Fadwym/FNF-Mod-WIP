@@ -22,12 +22,62 @@ def ms(text):
 MORA = re.compile(r"(?:sh|ch|ts|[kgsztdnhbpmyrwfj])?([aiueo])")
 VOWEL_LANE = {"a": 2, "i": 3, "u": 1, "e": 0, "o": 1}
 
+def japanese_moras(sound):
+    """Split romanized Japanese into mora units."""
+    units, i = [], 0
+    consonants = "kgsztdnhbpmyrwfj"
+    while i < len(sound):
+        ch = sound[i]
+        if ch in consonants and i + 1 < len(sound) and sound[i + 1] == ch and ch != "n":
+            units.append("Q")  # small っ
+            i += 1
+            continue
+        if ch == "n" and (i + 1 == len(sound) or sound[i + 1] not in "aiueo"):
+            units.append("n")
+            i += 1
+            continue
+        if ch in "aiueo":
+            units.append(ch)
+            i += 1
+            continue
+        onset = ""
+        if sound.startswith(("sh", "ch", "ts"), i):
+            onset = sound[i:i + 2] if sound.startswith(("sh", "ch"), i) else "ts"
+            i += len(onset)
+        elif ch in consonants:
+            onset = ch
+            i += 1
+        if i < len(sound) and sound[i] == "y" and i + 1 < len(sound) and sound[i + 1] in "aiueo":
+            onset += "y"
+            i += 1
+        if i < len(sound) and sound[i] in "aiueo":
+            units.append(onset + sound[i])
+            i += 1
+        else:
+            units.append(onset or sound[i:])
+            if not onset:
+                i = len(sound)
+    return units
+
 def japanese_steps(sound, table):
-    """Map one complete romanized word to one lane using its final vowel."""
-    if sound in ("n", "nn"):
-        return []  # standalone ん has no note
-    vowels = re.findall(r"[aiueo]", sound)
-    return [{VOWEL_LANE[vowels[-1]]}] if vowels else table.get(sound)
+    """Return one lane per mora; ん follows the previous lane, っ the next."""
+    units = japanese_moras(sound)
+    steps = []
+    for index, unit in enumerate(units):
+        vowel = next((c for c in reversed(unit) if c in "aiueo"), None)
+        if vowel:
+            lane = VOWEL_LANE[vowel]
+        elif unit == "n" and steps:
+            lane = next(iter(steps[-1]))
+        elif unit == "Q" and index + 1 < len(units):
+            next_vowel = next((c for c in reversed(units[index + 1]) if c in "aiueo"), None)
+            lane = VOWEL_LANE[next_vowel] if next_vowel else (next(iter(steps[-1])) if steps else 1)
+        elif steps:
+            lane = next(iter(steps[-1]))
+        else:
+            lane = 1
+        steps.append({lane})
+    return steps
 
 def load_map(path):
     """sound -> list of steps; each step is the set of lanes pressed together."""
@@ -76,15 +126,19 @@ def build(path, table, japanese=False):
         entries.append((t, length, sound, n, steps or []))
 
     notes, busy = [], {}
-    for t, length, sound, n, steps in sorted(entries, key=lambda e: (e[0], e[3])):
+    entries.sort(key=lambda e: (e[0], e[3]))
+    for index, (t, length, sound, n, steps) in enumerate(entries):
+        if japanese and len(steps) > 1:
+            next_t = entries[index + 1][0] if index + 1 < len(entries) else t + SPLIT_MS * len(steps)
+            spacing = min(SPLIT_MS, max(45, (next_t - t) / len(steps)))
+        else:
+            spacing = SPLIT_MS
         for step, lanes in enumerate(steps):
-            start = t + step * SPLIT_MS
+            start = t + round(step * spacing)
             # only the last part of a split syllable is held
             hold = max(0, length - step * SPLIT_MS) if step == len(steps) - 1 else 0
             for lane in sorted(lanes):
-                if start - busy.get(lane, -10**9) < MIN_GAP_MS:
-                    errors.append(f"line {n}: '{sound}' overlaps the previous note in the same direction")
-                    continue
+                start = max(start, busy.get(lane, -10**9) + MIN_GAP_MS)
                 busy[lane] = start + hold
                 for side in (0, 4):  # both characters
                     note = {"t": start, "d": lane + side}
