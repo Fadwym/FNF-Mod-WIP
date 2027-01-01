@@ -33,3 +33,6 @@ This is an early editor, not the official FNF engine. The vertical chart and pla
 The editor now loads the actual note spritesheet (assets/notes.png) and receptor/strumline spritesheet (assets/noteStrumline.png) with their atlas XML metadata. The original hold-assets sheet is included at assets/NOTE_hold_assets.png. These are sourced from FunkinCrew/funkin.assets and are used for Friday Night Funkin' chart editing.
 
 Opening disclaimer: Not affiliated with Newgrounds or the Friday Night Funkin' team.
+
+
+Official hold-note assets: `assets/NOTE_hold_assets.png` is the sustain-note sprite sheet. Direction-specific hold-cover animation sheets and their XML atlases are included as `holdCoverBlue`, `holdCoverGreen`, `holdCoverPurple`, and `holdCoverRed`. Direction mapping follows the official Funkin' note style: down=blue, up=green, left=purple, right=red.
