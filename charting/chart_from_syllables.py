@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a Hard-only V-Slice chart from timed syllables and sound_map.json.
+"""Build a Hard-only V-Slice chart from timed whole words and sound_map.json.
 
 Syllable file, one per line:  TIME SOUND
   12.40 ka          checked against the audio
@@ -23,14 +23,11 @@ MORA = re.compile(r"(?:sh|ch|ts|[kgsztdnhbpmyrwfj])?([aiueo])")
 VOWEL_LANE = {"a": 2, "i": 3, "u": 1, "e": 0, "o": 1}
 
 def japanese_steps(sound, table):
-    """Japanese syllables follow their vowel. Chords and split sounds stay as listed."""
+    """Map one complete romanized word to one lane using its final vowel."""
     if sound in ("n", "nn"):
-        return []  # no note
-    listed = table.get(sound)
-    if listed and (len(listed) > 1 or len(listed[0]) > 1):
-        return listed
-    mora = MORA.fullmatch(sound)
-    return [{VOWEL_LANE[mora[1]]}] if mora else listed
+        return []  # standalone ん has no note
+    vowels = re.findall(r"[aiueo]", sound)
+    return [{VOWEL_LANE[vowels[-1]]}] if vowels else table.get(sound)
 
 def load_map(path):
     """sound -> list of steps; each step is the set of lanes pressed together."""
@@ -45,7 +42,7 @@ def load_map(path):
     return table
 
 HERE = Path(__file__).resolve().parent
-# syllable file name -> song id used by the mod
+# word file name -> song id used by the mod
 SONGS = {"unstuck": "midnight-fuse", "kono-yubi-tomare": "kono-yubi-tomare"}
 
 def build(path, table, japanese=False):
@@ -96,19 +93,19 @@ def build(path, table, japanese=False):
                     notes.append(note)
     notes.sort(key=lambda x: (x["t"], x["d"]))
 
-    return {"notes": notes, "syllables": len(entries), "unknown": unknown,
+    return {"notes": notes, "words": len(entries), "unknown": unknown,
             "untimed": untimed, "errors": errors, "drafts": drafts}
 
 def problems(result, table):
     out = []
-    if not (result["syllables"] or result["untimed"] or result["errors"]):
-        out.append("MISSING LYRICS: no syllables entered yet")
+    if not (result["words"] or result["untimed"] or result["errors"]):
+        out.append("MISSING LYRICS: no words entered yet")
     for sound, lines in result["unknown"].items():
         variants = [k for k in table if k.startswith(sound + ".") or sound.startswith(k + ".")]
         hint = f" (choose one of: {', '.join(sorted(variants))})" if variants else ""
         out.append(f"NEEDS YOUR DECISION: '{sound}' on line(s) {', '.join(map(str, lines))}{hint}")
     if result["untimed"]:
-        out.append(f"NEEDS A TIME: {len(result['untimed'])} syllable(s), first on line {result['untimed'][0]}")
+        out.append(f"NEEDS A TIME: {len(result['untimed'])} word(s), first on line {result['untimed'][0]}")
     out += [f"ERROR: {e}" for e in result["errors"]]
     return out
 
