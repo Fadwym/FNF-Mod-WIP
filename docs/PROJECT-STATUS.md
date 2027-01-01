@@ -55,4 +55,6 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
 
 ## Split rule (set by the user)
 `nya` is RIGHT then UP, as two notes. Applied to consonant + y + vowel only.
-The rule "unlisted syllables follow their vowel" is still awaiting a yes.
+Confirmed by the user: Japanese syllables follow their vowel (`n` alone makes no note).
+Unstuck starts with an instrumental intro with beats and sound effects. They get no notes;
+measure all times from the very start of the audio file.

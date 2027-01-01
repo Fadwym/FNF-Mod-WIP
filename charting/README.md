@@ -31,6 +31,11 @@ Sounds such as `nya`, `kya`, `gya` and `ryo` (consonant + y + vowel) are two not
 then the vowel 0.12 seconds later. Enter them once with one time. `chi`, `shi`, `tsu`,
 `cha` and `you` stay one note. The `THEN` block in `sound_map.json` lists split sounds.
 
+## Japanese song
+In `kono-yubi-tomare.syllables.txt`, enter one syllable per line in romaji. It follows its
+vowel: a UP, i RIGHT, u DOWN, e LEFT, o DOWN. `n` on its own (ん) makes no note. Two-direction
+and split sounds stay as listed. For a long vowel (`you ni`), hold the note.
+
 ## Sounds with two readings
 `te.en` (tee) RIGHT, `te.ja` LEFT. `re.en` (ree) RIGHT, `re.ja` LEFT.
 `ai` UP, `ai.time` RIGHT. Plain `te` and `re` are reported for you to choose.

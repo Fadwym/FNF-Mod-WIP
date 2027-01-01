@@ -17,11 +17,11 @@ SINGLE = {
     R: "e ee ea i ie be me te.en se re.en igh eye y ai.time in im bi ki mi ti si ri yi ji chi shi wi gi ni hi",
 }
 
-def run(text):
+def run(text, japanese=False):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "s.txt"
         f.write_text(text, encoding="utf-8")
-        return c.build(f, TABLE)
+        return c.build(f, TABLE, japanese)
 
 class Mapping(unittest.TestCase):
     def test_every_sound(self):
@@ -41,6 +41,14 @@ class Mapping(unittest.TestCase):
         notes = run("1.0-1.5 nya")["notes"]
         self.assertEqual([(n["t"], n["d"], n.get("l")) for n in notes],
                          [(1000, R, None), (1000, R + 4, None), (1120, U, 380), (1120, U + 4, 380)])
+
+    def test_japanese_follows_the_vowel(self):
+        want = {"ga": {U}, "su": {D}, "me": {L}, "e": {L}, "te": {L}, "ki": {R}, "no": {D},
+                "shi": {R}, "mu": {D, L}, "bu": {U, D}, "n": set()}
+        for sound, lanes in want.items():
+            r = run(f"1.0 {sound}", japanese=True)
+            self.assertEqual({n["d"] % 4 for n in r["notes"]}, lanes, sound)
+            self.assertEqual(r["unknown"], {}, sound)
 
     def test_unassigned_and_ambiguous_are_reported(self):
         for sound in ("ga", "n", "nn", "th", "te", "re"):
