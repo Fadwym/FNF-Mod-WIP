@@ -32,5 +32,9 @@ Edit `sound_map.json`. A sound listed under two directions presses both. Then up
 Plain `ai` means UP.
 Unassigned: `ga`, `n`, `nn`.
 
+## English vowel sounds
+Type the sound, not the spelling: "day" is `ay` (UP), "saw" is `aw` (UP), "her" is `er`
+(LEFT), "boy" is `oy` or `oi` (DOWN and RIGHT). In Japanese, enter o and i as two lines.
+
 ## Run
 The "Charting checks" workflow runs the tests and uploads the report and any charts.

@@ -38,8 +38,5 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
 - Next: start and end times for each line of Verse 1. The chart data then holds only
   times and directions, and evenly spaced times within a line are a draft to correct.
 
-## Open sound decisions (English)
-- The vowel in "day": the lists put `ay` under UP and `ei` under LEFT.
-- The vowel in "saw": not mapped.
-- The vowel in "her": not mapped.
-- The vowel in "boy": not mapped.
+## Sound decisions (English), settled by the user
+"day" UP, "saw" UP, "her" LEFT, "boy" DOWN and RIGHT.

@@ -8,12 +8,13 @@ TABLE = c.load_map(c.HERE / "sound_map.json")
 L, D, U, R = 0, 1, 2, 3
 # The user's two-direction sounds. Change this only when the user changes the mapping.
 CHORDS = {"bu": {U, D}, "ui": {D, R}, "um": {D, R}, "mu": {D, L},
-          "nya": {U, R}, "ryo": {D, R}, "kya": {U, R}, "gya": {U, R}}
+          "nya": {U, R}, "ryo": {D, R}, "kya": {U, R}, "gya": {U, R},
+          "oy": {D, R}, "oi": {D, R}}
 # The user's lists, round by round (two-direction sounds are in CHORDS).
 SINGLE = {
-    U: "a ah aa ay ai ar an am ba ka ma ta sa ra wa ja cha da na ha ya",
+    U: "a ah aa ay ai ar an am ba ka ma ta sa ra wa ja cha da na ha ya aw",
     D: "o oh oo oa ou ow or on om bo ko mo to so ro u uh uu you yu yoo ue un ku pu gu fu ju zu jo chu tsu wo go do nu no ho yo ru",
-    L: "eh ei en em ke we ge te.ja de ne he re.ja",
+    L: "eh ei en em ke we ge te.ja de ne he re.ja er",
     R: "e ee ea i ie be me te.en se re.en igh eye y ai.time in im bi ki mi ti si ri yi ji chi shi wi gi ni hi",
 }
 
