@@ -51,11 +51,13 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -i "audio-source/Unstuck.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
           ffmpeg -y -hide_banner -loglevel error -i "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/kono-yubi-tomare/Inst.ogg
           rm -f mods/midnight-fuse/songs/midnight-fuse/Voices.ogg mods/midnight-fuse/songs/kono-yubi-tomare/Voices.ogg
-      - name: Prepare installable mod folder
+      - name: Prepare folder and flat-root mod ZIP
         run: |
-          mkdir -p dist/package
+          mkdir -p dist/package dist/flat
           cp -a mods/midnight-fuse dist/package/midnight-fuse
+          cp -a mods/midnight-fuse/. dist/flat/
           test -s dist/package/midnight-fuse/_polymod_meta.json
+          test -s dist/flat/_polymod_meta.json
           test -s dist/package/midnight-fuse/songs/midnight-fuse/Inst.ogg
           test -s dist/package/midnight-fuse/songs/kono-yubi-tomare/Inst.ogg
           test -s dist/package/midnight-fuse/data/songs/kono-yubi-tomare/kono-yubi-tomare-chart.json
@@ -65,12 +67,16 @@ jobs:
           test -s dist/package/midnight-fuse/images/icons/icon-nova.png
           test -s dist/package/midnight-fuse/images/icons/icon-fizzgig.png
           test -s dist/package/midnight-fuse/images/stages/neon-rooftop.png
-          echo "Installable mod folder prepared."
-      - name: Upload the single installable mod ZIP
+          (cd dist/flat && zip -qr ../Midnight-Fuse-PeakSlice.zip .)
+          unzip -Z1 dist/Midnight-Fuse-PeakSlice.zip | grep -Fxq "_polymod_meta.json"
+          echo "Folder copy and flat-root ZIP prepared."
+      - name: Upload install folder and PeakSlice-ready ZIP
         uses: actions/upload-artifact@v4
         with:
           name: Midnight-Fuse-Mod
-          path: dist/package/
+          path: |
+            dist/package/
+            dist/Midnight-Fuse-PeakSlice.zip
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 30
