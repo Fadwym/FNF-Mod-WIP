@@ -237,6 +237,13 @@
       "split": "don't split",
       "note_direction": "down",
       "raw": "Don't split down"
+    },
+    {
+      "word": "bookworm",
+      "reading": "Book worm",
+      "split": "Book worm",
+      "note_direction": "down + down",
+      "raw": "Book worm    down + down"
     }
   ]
 }
