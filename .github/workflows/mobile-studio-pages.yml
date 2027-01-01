@@ -4,6 +4,7 @@ on:
     branches: [main, master]
     paths:
       - "mobile-studio/**"
+      - "index.html"
       - ".github/workflows/mobile-studio-pages.yml"
   workflow_dispatch:
 permissions:
