@@ -11,7 +11,7 @@ An in-development Friday Night Funkin' V-Slice community mod.
 - Week 1 contains **Unstuck** and **このゆびとまれ (Kono Yubi Tomare)**.
 - Both songs use their shared full audio as the instrumental; no separate character vocal stems are required.
 - The chart generator now analyses voiced regions and estimates vowel families instead of placing notes from the beat grid alone.
-- Requested lane mapping: **A → UP**, **O → DOWN**, **EE → LEFT**, **half-O/AH → RIGHT**.
+- Requested lane mapping: **A → UP**, **O → DOWN**, **EE → LEFT**, **I → RIGHT**.
 - Both characters receive the same detected vocal timing and lane pattern.
 - Only **Hard** difficulty is exposed. Hard scroll speed is set to **2.0x**.
 - Partial drawn Nova and Fizzgig animation imports, generated health icons, and the custom stage are included.
