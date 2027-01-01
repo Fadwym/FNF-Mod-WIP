@@ -42,13 +42,14 @@ class Mapping(unittest.TestCase):
         self.assertEqual([(n["t"], n["d"], n.get("l")) for n in notes],
                          [(1000, R, None), (1000, R + 4, None), (1120, U, 380), (1120, U + 4, 380)])
 
-    def test_japanese_follows_the_vowel(self):
-        want = {"ga": {U}, "su": {D}, "me": {L}, "e": {L}, "te": {L}, "ki": {R}, "no": {D},
-                "shi": {R}, "mu": {D, L}, "bu": {U, D}, "n": set()}
+    def test_japanese_whole_words_use_final_vowel_without_splitting(self):
+        want = {"yaranakya": {U}, "mushin": {R}, "kono": {D}, "tsuite": {L},
+                "kagome": {L}, "mu": {D}, "bu": {D}, "n": set()}
         for sound, lanes in want.items():
             r = run(f"1.0 {sound}", japanese=True)
             self.assertEqual({n["d"] % 4 for n in r["notes"]}, lanes, sound)
             self.assertEqual(r["unknown"], {}, sound)
+        self.assertEqual(len(run("1.0 kya", japanese=True)["notes"]), 2)
 
     def test_unassigned_and_ambiguous_are_reported(self):
         for sound in ("ga", "n", "nn", "th", "te", "re"):
