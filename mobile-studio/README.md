@@ -27,3 +27,9 @@ The PWA is intended to be deployed at `https://fadwym.github.io/FNF-Mod-WIP/`. O
 ## Limitations
 
 This is an early editor, not the official FNF engine. The vertical chart and playtest are simplified previews; exact engine timing, note types, events, BPM changes, assets and judgement behavior are not fully reproduced. Custom note graphics are not exported as in-game assets. The starter ZIP must be checked against the exact V-Slice/Polymod version. Audio playback depends on the browser being able to decode the chosen file. Project data is saved in browser storage on that device, so export backups regularly.
+
+
+## Official FNF charting sprites
+The editor now loads the actual note spritesheet (assets/notes.png) and receptor/strumline spritesheet (assets/noteStrumline.png) with their atlas XML metadata. The original hold-assets sheet is included at assets/NOTE_hold_assets.png. These are sourced from FunkinCrew/funkin.assets and are used for Friday Night Funkin' chart editing.
+
+Opening disclaimer: Not affiliated with Newgrounds or the Friday Night Funkin' team.
