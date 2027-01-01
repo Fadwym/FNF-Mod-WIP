@@ -244,6 +244,13 @@
       "split": "Book worm",
       "note_direction": "down + down",
       "raw": "Book worm    down + down"
+    },
+    {
+      "word": "girl",
+      "reading": "girl",
+      "split": "don't split",
+      "note_direction": "RIGHT",
+      "raw": "Don't split — RIGHT"
     }
   ]
 }
