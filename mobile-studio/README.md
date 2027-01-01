@@ -1,42 +1,26 @@
 # FNF Mobile Studio
 
-A mobile-first PWA for editing Friday Night Funkin' V-Slice chart JSON, previewing a song, and exporting a starter mod ZIP.
+A mobile-first PWA for making and editing Friday Night Funkin' charts.
 
-## Current early-build features
+## Simple workflow
 
-- Import/export chart JSON with the V-Slice `notes.easy`, `notes.normal`, and `notes.hard` structure.
-- Eight chart lanes, timestamp editing, lane changes, hold lengths, snapping, zoom, horizontal song navigation, add, drag, duplicate, delete, undo and redo.
-- Custom per-note visual style preview (classic, outline, diamond, circle) and a selectable palette.
-- Local audio loading and playback.
-- A basic falling-note playtest with touch receptors and keyboard controls.
-- Local autosave, studio-project backup, and starter ZIP export.
-- Import a mod ZIP to extract its first matching `*-chart.json` for editing.
-- Installable PWA with a service worker for offline app-shell use.
+1. **Song:** choose an MP3, WAV or OGG, listen to it, set song name, BPM and difficulty. You can also import an existing chart JSON.
+2. **Edit chart:** use the vertical four-lane chart. Time runs downward. Tap an empty lane to add a note; tap a note to select it; drag it vertically or to another lane to move it. The play and stop controls are on the same screen, and the playtest appears directly below the chart.
+3. **Export:** export chart JSON, save a studio backup, or create a starter mod ZIP.
 
-## Open on Android
+## Controls
 
-The deployed app URL will be:
+- Arrow lanes: left, down, up, right.
+- Tap empty chart space to add; tap an existing note to select it.
+- Drag a note to change its time and lane.
+- Selected notes can have their time, lane and hold length edited below the chart.
+- Undo, redo, duplicate, delete and mirrored player notes are available in the chart section.
+- Play the song from the chart section to hear it while viewing the notes. During playback, notes appear in the embedded playtest preview. Tap the receptors to register hits.
 
-`https://fadwym.github.io/FNF-Mod-WIP/`
+## Android
 
-The Pages workflow attempts to enable GitHub Pages automatically. If GitHub asks for setup, open repository **Settings → Pages** and set **Source** to **GitHub Actions**. Then let the Mobile Studio Pages workflow deploy. Then open the URL in Chrome and use **Install app** or Chrome's **⋮ → Add to Home screen**.
+The PWA is intended to be deployed at `https://fadwym.github.io/FNF-Mod-WIP/`. Open it in Chrome and use **Install app** or **⋮ → Add to Home screen**. An Android APK workflow is also configured in the repository; test the APK on a real device before treating it as a release.
 
-## How to use
+## Limitations
 
-1. Open **Chart editor** and import a V-Slice chart JSON, or start a new chart.
-2. Select a difficulty, BPM and snap division.
-3. Tap an empty lane to add a note. Drag a note to move it. Use the timeline seek slider to move through the song.
-4. Select a note to change its timestamp, lane, hold length, custom label and preview shape.
-5. Choose an audio file to listen while editing.
-6. Use **Playtest** for a simple visual timing preview. Tap the four receptors or use A/S/W/D or arrow keys.
-7. Use **Mod maker** to create a starter ZIP. Keep a separate backup of your original project.
-
-## Important limitations
-
-This is an early editor, not the official FNF engine. It does not yet render all FNF note types, events, BPM changes, character/stage assets, shaders, receptors, or the exact in-game judgement/scroll physics. The note style and custom label controls are studio preview metadata; only standard note time, lane and hold length are written into the V-Slice chart JSON. The mod ZIP is a starter template and must be checked against the exact V-Slice/Polymod version you use. Importing a mod ZIP extracts a chart for editing; it does not yet preserve every asset when rebuilding.
-
-Audio preview and chart playtest are approximate; verify exported charts in the actual game before sharing. Your project is saved in browser storage on that device, so export backups regularly. The ZIP feature loads JSZip from a CDN and needs an internet connection the first time.
-
-## Android APK
-
-The Capacitor wrapper configuration and APK workflow are included as the next packaging step. The PWA is the first target; the APK should be tested on a real Android device before it is treated as a release.
+This is an early editor, not the official FNF engine. The vertical chart and playtest are simplified previews; exact engine timing, note types, events, BPM changes, assets and judgement behavior are not fully reproduced. Custom note graphics are not exported as in-game assets. The starter ZIP must be checked against the exact V-Slice/Polymod version. Audio playback depends on the browser being able to decode the chosen file. Project data is saved in browser storage on that device, so export backups regularly.
