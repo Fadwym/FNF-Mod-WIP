@@ -265,6 +265,13 @@
       "split": "don't split",
       "note_direction": "LEFT",
       "raw": "LEFT"
+    },
+    {
+      "word": "Study",
+      "reading": "Stu dy",
+      "split": "Stu dy",
+      "note_direction": "down + right",
+      "raw": "Stu dy down + right"
     }
   ]
 }
