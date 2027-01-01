@@ -138,7 +138,11 @@ def build(path, table, japanese=False):
             # only the last part of a split syllable is held
             hold = max(0, length - step * SPLIT_MS) if step == len(steps) - 1 else 0
             for lane in sorted(lanes):
-                start = max(start, busy.get(lane, -10**9) + MIN_GAP_MS)
+                if japanese:
+                    start = max(start, busy.get(lane, -10**9) + MIN_GAP_MS)
+                elif start - busy.get(lane, -10**9) < MIN_GAP_MS:
+                    errors.append(f"line {n}: '{sound}' overlaps the previous note in the same direction")
+                    continue
                 busy[lane] = start + hold
                 for side in (0, 4):  # both characters
                     note = {"t": start, "d": lane + side}
