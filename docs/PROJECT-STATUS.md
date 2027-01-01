@@ -40,3 +40,15 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
 
 ## Sound decisions (English), settled by the user
 "day" UP, "saw" UP, "her" LEFT, "boy" DOWN and RIGHT.
+
+## Lyrics handling (both songs)
+- Lyrics for both songs were pasted in chat on 1 January 2027 and are deliberately not
+  stored here. Keep your own copy.
+- Unstuck: leave out section headings and the echoes in brackets.
+
+## Open questions for このゆびとまれ
+1. Should every Japanese E-row sound be LEFT? As written, `e`, `me`, `se` and `be`
+   are the English "ee" readings (RIGHT).
+2. Should other unlisted Japanese syllables (for example `su`) follow their vowel:
+   A UP, I RIGHT, U DOWN, E LEFT, O DOWN?
+3. Where do `ga` and `n` (ん) go? A note, or no note?
