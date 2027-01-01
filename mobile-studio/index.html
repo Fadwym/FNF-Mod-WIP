@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090711"><meta name="description" content="A mobile-first Friday Night Funkin' chart editor">
+<meta name="theme-color" content="#17151f"><meta name="description" content="A mobile-first Friday Night Funkin' chart editor">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
-<title>FNF CHART EDITOR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet"><title>Friday Night Funkin' - Chart Editor</title>
 </head>
 <body>
 <div class="bg-grid" aria-hidden="true"></div>
-<header class="topbar"><a class="brand" href="#" aria-label="FNF Beat Lab home"><span class="brandmark">F!</span><span class="brand-copy"><b>CHART EDITOR</b><small>NOTE CHARTING</small></span></a><span id="saveState" class="save-state">● SAVED</span></header>
+<header class="topbar"><a class="brand" href="#" aria-label="FNF Beat Lab home"><span class="brandmark">FNF</span><span class="brand-copy"><b>FRIDAY NIGHT FUNKIN'</b><small>CHART EDITOR</small></span></a><span id="saveState" class="save-state">● SAVED</span></header>
 <main>
 <nav class="steps"><button class="step active" data-step="song"><span>♫</span><b>01</b> SONG</button><button class="step" data-step="edit"><span>▤</span><b>02</b> CHART</button><button class="step" data-step="export"><span>⇩</span><b>03</b> EXPORT</button></nav>
 <section id="step-song" class="step-panel active">
-<div class="hero"><div class="hero-kicker">FNF NOTE EDITOR</div><h1>CHART<br><em>YOUR SONG.</em></h1><p>FOUR LANES • PRECISE TIMING • SUSTAIN NOTES</p><div class="hero-arrows"><i>←</i><i>↓</i><i>↑</i><i>→</i></div></div>
+<div class="hero"><div class="hero-kicker">FRIDAY NIGHT FUNKIN'</div><h1>READY<br><em>SET, FUNK!</em></h1><p>MAKE SOME NOISE! • FOUR LANES • HOLD NOTES</p><div class="hero-arrows"><i>←</i><i>↓</i><i>↑</i><i>→</i></div></div>
 <div class="card">
 <label class="upload" for="audioFile"><span class="upload-icon">♫</span><span><b>LOAD YOUR SONG</b><small>MP3 / WAV / OGG • ON YOUR DEVICE</small></span><strong>＋</strong><input id="audioFile" type="file" accept="audio/*"></label>
 <p id="audioName" class="status">NO SONG LOADED YET</p><audio id="audio" controls preload="metadata"></audio>
@@ -22,7 +22,7 @@
 <div class="actions"><button id="newBtn" class="secondary">＋ NEW</button><button id="importChartBtn" class="secondary">▣ IMPORT</button><input id="chartFile" type="file" accept=".json,application/json" hidden><button id="toEdit" class="primary">OPEN CHART <span>▶</span></button></div>
 </div></section>
 <section id="step-edit" class="step-panel">
-<div class="editor-heading"><div><p class="eyebrow">FREEPLAY / CHART EDITOR</p><h2 id="editorSongName">MY SONG</h2><p class="subline">DRAG NOTES FREELY • NO NOTE COLLISION LIMIT</p></div><span class="difficulty-pill" id="difficultyPill">HARD</span></div>
+<div class="editor-heading"><div><p class="eyebrow">FREEPLAY / CHARTING MODE</p><h2 id="editorSongName">MY SONG</h2><p class="subline">DRAG NOTES FREELY • NO NOTE COLLISION LIMIT</p></div><span class="difficulty-pill" id="difficultyPill">HARD</span></div>
 <div class="editor-card">
 <div class="chart-toolbar"><div class="readout"><small>PLAYHEAD</small><strong id="timeLabel">00:00.000</strong></div><div class="readout count"><small>NOTES</small><strong id="noteCount">0</strong></div><button id="undoBtn" class="icon-button" title="Undo">↶</button><button id="redoBtn" class="icon-button" title="Redo">↷</button></div>
 <div class="timeline-scrub"><div class="scrub-readout"><span>POSITION</span><strong id="scrubTime">00:00.000</strong></div><input id="timelineScrub" type="range" min="0" max="120000" step="1" value="0" aria-label="Song position"><span class="scrub-ms" id="scrubMs">0 ms</span></div>
@@ -35,7 +35,7 @@
 <div id="inspector" class="inspector hidden"><div class="section-label">NOTE PROPERTIES <span>SELECTED</span></div><div class="form-row"><label>TIME (MS)<input id="noteTime" type="number" min="0"></label><label>LANE<select id="noteLane"><option value="0">← LEFT</option><option value="1">↓ DOWN</option><option value="2">↑ UP</option><option value="3">→ RIGHT</option><option value="4">← LEFT P2</option><option value="5">↓ DOWN P2</option><option value="6">↑ UP P2</option><option value="7">→ RIGHT P2</option></select></label></div><label>HOLD LENGTH (MS)<input id="noteLength" type="number" min="0"></label><button id="applyNoteBtn" class="primary">✓ APPLY NOTE</button></div>
 <div class="actions"><button class="secondary" data-goto="song">← SONG SETUP</button><button class="primary" data-goto="export">FINISH CHART ▶</button></div>
 </div></section>
-<section id="step-export" class="step-panel"><div class="card"><div class="hero compact"><div class="hero-kicker">WEEK COMPLETE</div><h1>CHART <em>LOCKED IN.</em></h1><p>EXPORT YOUR WORK AND TAKE IT INTO YOUR MOD.</p></div><div class="section-label">EXPORT OPTIONS <span>03 / 03</span></div><div class="export-buttons"><button id="exportChart" class="primary">⇩ EXPORT CHART JSON</button><button id="exportProject" class="secondary">▣ BACKUP PROJECT</button><button id="buildMod" class="secondary">📦 BUILD STARTER MOD ZIP</button></div><div class="divider"></div><div class="section-label">MOD DETAILS</div><label>MOD NAME<input id="modTitle" value="My First Mod"></label><label>MOD FOLDER ID<input id="modId" value="my-first-mod"></label><p class="note">Starter ZIP only. Check it with your FNF version. Custom arrow skins are preview-only for now.</p><div class="actions"><button class="secondary" data-goto="edit">← BACK TO CHART</button></div></div></section>
-</main><footer><span>FNF CHART EDITOR</span><span>CHART WORKSPACE</span></footer>
+<section id="step-export" class="step-panel"><div class="card"><div class="hero compact"><div class="hero-kicker">NEW HIGH SCORE?</div><h1>THAT'S A<br><em>WRAP!</em></h1><p>EXPORT YOUR WORK AND TAKE IT INTO YOUR MOD.</p></div><div class="section-label">EXPORT OPTIONS <span>03 / 03</span></div><div class="export-buttons"><button id="exportChart" class="primary">⇩ EXPORT CHART JSON</button><button id="exportProject" class="secondary">▣ BACKUP PROJECT</button><button id="buildMod" class="secondary">📦 BUILD STARTER MOD ZIP</button></div><div class="divider"></div><div class="section-label">MOD DETAILS</div><label>MOD NAME<input id="modTitle" value="My First Mod"></label><label>MOD FOLDER ID<input id="modId" value="my-first-mod"></label><p class="note">Starter ZIP only. Check it with your FNF version. Custom arrow skins are preview-only for now.</p><div class="actions"><button class="secondary" data-goto="edit">← BACK TO CHART</button></div></div></section>
+</main><footer><span>FRIDAY NIGHT FUNKIN'</span><span>BOYFRIEND APPROVED</span></footer>
 <script src="./app.js"></script>
 </body></html>
