@@ -1,0 +1,41 @@
+name: Draft chart test package
+on:
+  push:
+    paths: ["charting/drafts/**", ".github/workflows/draft-test.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Fadwym/Example
+          path: audio-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install Pillow
+      - name: Generate images (same scripts as the main build)
+        run: |
+          python scripts/generate_stage_background.py
+          python scripts/generate_character_atlases.py
+          python scripts/import_animation_sheets.py
+          python scripts/generate_health_icons.py
+      - name: Add audio and draft charts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          mkdir -p mods/midnight-fuse/songs/midnight-fuse mods/midnight-fuse/songs/kono-yubi-tomare
+          ffmpeg -loglevel error -i "audio-source/Unstuck.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/midnight-fuse/Inst.ogg
+          ffmpeg -loglevel error -i "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" -vn -c:a libvorbis -q:a 5 mods/midnight-fuse/songs/kono-yubi-tomare/Inst.ogg
+          cp charting/drafts/kono-yubi-tomare-chart.json mods/midnight-fuse/data/songs/kono-yubi-tomare/
+          mkdir -p dist
+          cp -a mods/midnight-fuse dist/midnight-fuse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-Fuse-DRAFT-test
+          path: dist/
+          if-no-files-found: error

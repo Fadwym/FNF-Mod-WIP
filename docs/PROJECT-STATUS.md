@@ -61,3 +61,4 @@ measure all times from the very start of the audio file.
 
 ## Timing collected
 - このゆびとまれ: line 1 starts at about 0:01.9 (user, by ear).
+- Line 2 starts at about 0:05.8. A draft chart of line 1 only is in `charting/drafts/` (evenly spaced, not checked in game).
