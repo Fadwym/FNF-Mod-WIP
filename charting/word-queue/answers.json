@@ -188,6 +188,13 @@
       "note_direction": "Up",
       "raw": "Don't split (Up)",
       "split": "Don't split"
+    },
+    {
+      "word": "wake",
+      "reading": "wake",
+      "split": "Don't split",
+      "note_direction": "Up",
+      "raw": "Don't split (Up)"
     }
   ]
 }
