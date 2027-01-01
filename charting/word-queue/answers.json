@@ -300,6 +300,13 @@
       "split": "Li Ne Ar",
       "note_direction": "right + left + Up",
       "raw": "Li Ne Ar  right + left + Up"
+    },
+    {
+      "word": "Doing",
+      "reading": "Do Ing",
+      "split": "Do Ing",
+      "note_direction": "down + right",
+      "raw": "Do Ing down + right"
     }
   ]
 }
