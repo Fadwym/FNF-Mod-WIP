@@ -42,13 +42,22 @@ class Mapping(unittest.TestCase):
         self.assertEqual([(n["t"], n["d"], n.get("l")) for n in notes],
                          [(1000, R, None), (1000, R + 4, None), (1120, U, 380), (1120, U + 4, 380)])
 
-    def test_japanese_whole_words_use_final_vowel_without_splitting(self):
-        want = {"yaranakya": {U}, "mushin": {R}, "kono": {D}, "tsuite": {L},
-                "kagome": {L}, "mu": {D}, "bu": {D}, "n": set()}
+    def test_japanese_words_expand_to_mora_notes(self):
+        want = {
+            "mayoi": [{U}, {D}, {R}],
+            "mushin": [{D}, {R}, {R}],
+            "kono": [{D}, {D}],
+            "tsuite": [{D}, {R}, {L}],
+            "kagome": [{U}, {D}, {L}],
+            "yaranakya": [{U}, {U}, {U}, {U}],
+            "n": [{D}],
+        }
         for sound, lanes in want.items():
-            r = run(f"1.0 {sound}", japanese=True)
-            self.assertEqual({n["d"] % 4 for n in r["notes"]}, lanes, sound)
-            self.assertEqual(r["unknown"], {}, sound)
+            result = run(f"1.0 {sound}", japanese=True)
+            actual = [n["d"] % 4 for n in result["notes"] if n["d"] < 4]
+            self.assertEqual(actual, [next(iter(x)) for x in lanes], sound)
+            self.assertEqual(len(result["notes"]), len(lanes) * 2, sound)
+            self.assertEqual(result["unknown"], {}, sound)
         self.assertEqual(len(run("1.0 kya", japanese=True)["notes"]), 2)
 
     def test_unassigned_and_ambiguous_are_reported(self):
