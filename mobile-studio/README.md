@@ -5,17 +5,20 @@ A mobile-first PWA for making and editing Friday Night Funkin' charts.
 ## Simple workflow
 
 1. **Song:** choose an MP3, WAV or OGG, listen to it, set song name, BPM and difficulty. You can also import an existing chart JSON.
-2. **Edit chart:** use the vertical four-lane chart. Time runs downward. Tap an empty lane to add a note; tap a note to select it; drag it vertically or to another lane to move it. The play and stop controls are on the same screen, and the playtest appears directly below the chart.
+2. **Edit chart:** use the vertical four-lane chart. Time runs downward. Scrolling the chart is safe by default. Turn on **PLACE** before tapping an empty lane to add a note. Tap a note to select it; drag it vertically or to another lane to move it. Use zoom and the millisecond jump controls to navigate precisely.
 3. **Export:** export chart JSON, save a studio backup, or create a starter mod ZIP.
 
 ## Controls
 
 - Arrow lanes: left, down, up, right.
-- Tap empty chart space to add; tap an existing note to select it.
+- Empty chart space does not create notes unless **PLACE** mode is enabled. This prevents accidental notes while scrolling.
+- Tap an existing note to select it; drag it to change its time and lane.
+- Use **− / +** to zoom the timeline and **JUMP TO TIME (MS)** to seek to an exact timestamp.
+- Playback speed can be reduced to 0.25×; chart timestamps remain in the original audio timebase.
 - Drag a note to change its time and lane.
 - Selected notes can have their time, lane and hold length edited below the chart.
 - Undo, redo, duplicate, delete and mirrored player notes are available in the chart section.
-- Play the song from the chart section to hear it while viewing the notes. During playback, notes appear in the embedded playtest preview. Tap the receptors to register hits.
+- Play the song from the chart section to hear it while viewing the notes. Playback speed is adjustable without rewriting note timestamps. During playback, notes appear in the embedded playtest preview. Tap the receptors to register hits.
 
 ## Android
 
