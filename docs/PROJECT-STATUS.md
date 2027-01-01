@@ -52,3 +52,7 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
 2. Should other unlisted Japanese syllables (for example `su`) follow their vowel:
    A UP, I RIGHT, U DOWN, E LEFT, O DOWN?
 3. Where do `ga` and `n` (ん) go? A note, or no note?
+
+## Split rule (set by the user)
+`nya` is RIGHT then UP, as two notes. Applied to consonant + y + vowel only.
+The rule "unlisted syllables follow their vowel" is still awaiting a yes.

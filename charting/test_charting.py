@@ -8,7 +8,6 @@ TABLE = c.load_map(c.HERE / "sound_map.json")
 L, D, U, R = 0, 1, 2, 3
 # The user's two-direction sounds. Change this only when the user changes the mapping.
 CHORDS = {"bu": {U, D}, "ui": {D, R}, "um": {D, R}, "mu": {D, L},
-          "nya": {U, R}, "ryo": {D, R}, "kya": {U, R}, "gya": {U, R},
           "oy": {D, R}, "oi": {D, R}}
 # The user's lists, round by round (two-direction sounds are in CHORDS).
 SINGLE = {
@@ -26,14 +25,22 @@ def run(text):
 
 class Mapping(unittest.TestCase):
     def test_every_sound(self):
-        expected = {s: {lane} for lane, words in SINGLE.items() for s in words.split()}
-        expected.update(CHORDS)
+        expected = {s: [{lane}] for lane, words in SINGLE.items() for s in words.split()}
+        expected.update({s: [lanes] for s, lanes in CHORDS.items()})
+        for consonant in "kgnhbpmr":
+            for vowel, lane in (("a", U), ("u", D), ("o", D)):
+                expected[f"{consonant}y{vowel}"] = [{R}, {lane}]
         self.assertEqual(TABLE, expected)
 
     def test_chords_hit_both_characters(self):
         for sound, lanes in CHORDS.items():
             notes = run(f"1.0 {sound}")["notes"]
             self.assertEqual({n["d"] for n in notes}, lanes | {x + 4 for x in lanes}, sound)
+
+    def test_split_syllable_is_two_notes_in_order(self):
+        notes = run("1.0-1.5 nya")["notes"]
+        self.assertEqual([(n["t"], n["d"], n.get("l")) for n in notes],
+                         [(1000, R, None), (1000, R + 4, None), (1120, U, 380), (1120, U + 4, 380)])
 
     def test_unassigned_and_ambiguous_are_reported(self):
         for sound in ("ga", "n", "nn", "th", "te", "re"):

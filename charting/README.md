@@ -26,6 +26,11 @@ lyrics in phonetic form, and this repository is public, so ask the artists befor
 Edit `sound_map.json`. A sound listed under two directions presses both. Then update
 `CHORDS` or `SINGLE` in `test_charting.py` to match, or the test will fail.
 
+## Split syllables
+Sounds such as `nya`, `kya`, `gya` and `ryo` (consonant + y + vowel) are two notes: RIGHT,
+then the vowel 0.12 seconds later. Enter them once with one time. `chi`, `shi`, `tsu`,
+`cha` and `you` stay one note. The `THEN` block in `sound_map.json` lists split sounds.
+
 ## Sounds with two readings
 `te.en` (tee) RIGHT, `te.ja` LEFT. `re.en` (ree) RIGHT, `re.ja` LEFT.
 `ai` UP, `ai.time` RIGHT. Plain `te` and `re` are reported for you to choose.

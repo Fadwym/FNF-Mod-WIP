@@ -13,17 +13,22 @@ from pathlib import Path
 
 LANES = {"LEFT": 0, "DOWN": 1, "UP": 2, "RIGHT": 3}
 MIN_GAP_MS = 105  # same limit as scripts/validate_project.py
+SPLIT_MS = 120  # delay before the second note of a split syllable
 
 def ms(text):
     m, _, s = text.rpartition(":")
     return round((int(m or 0) * 60 + float(s)) * 1000)
 
 def load_map(path):
-    table = {}
+    """sound -> list of steps; each step is the set of lanes pressed together."""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
+    then = data.pop("THEN", {})
+    table = {}
     for direction, sounds in data.items():
         for sound in sounds:
-            table.setdefault(sound.lower(), set()).add(LANES[direction])
+            table.setdefault(sound.lower(), [set()])[0].add(LANES[direction])
+    for sound, directions in then.items():
+        table[sound.lower()] = [{LANES[x]} for x in directions]
     return table
 
 HERE = Path(__file__).resolve().parent
@@ -61,16 +66,21 @@ def build(path, table):
 
     notes, busy = [], {}
     for t, length, sound, n in sorted(entries):
-        for lane in sorted(table.get(sound, ())):
-            if t - busy.get(lane, -10**9) < MIN_GAP_MS:
-                errors.append(f"line {n}: '{sound}' overlaps the previous note in the same direction")
-                continue
-            busy[lane] = t + length
-            for side in (0, 4):  # both characters
-                note = {"t": t, "d": lane + side}
-                if length:
-                    note["l"] = length
-                notes.append(note)
+        steps = table.get(sound, [])
+        for step, lanes in enumerate(steps):
+            start = t + step * SPLIT_MS
+            # only the last part of a split syllable is held
+            hold = max(0, length - step * SPLIT_MS) if step == len(steps) - 1 else 0
+            for lane in sorted(lanes):
+                if start - busy.get(lane, -10**9) < MIN_GAP_MS:
+                    errors.append(f"line {n}: '{sound}' overlaps the previous note in the same direction")
+                    continue
+                busy[lane] = start + hold
+                for side in (0, 4):  # both characters
+                    note = {"t": start, "d": lane + side}
+                    if hold:
+                        note["l"] = hold
+                    notes.append(note)
     notes.sort(key=lambda x: (x["t"], x["d"]))
 
     return {"notes": notes, "syllables": len(entries), "unknown": unknown,
