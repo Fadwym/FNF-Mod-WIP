@@ -6,31 +6,58 @@
   "characters": {
     "bf": {
       "zIndex": 30,
-      "position": [770, 300],
+      "position": [
+        990,
+        885
+      ],
       "scale": 1,
-      "cameraOffsets": [-100, -100]
+      "cameraOffsets": [
+        -100,
+        -100
+      ]
     },
     "dad": {
       "zIndex": 30,
-      "position": [120, 270],
+      "position": [
+        335,
+        885
+      ],
       "scale": 1,
-      "cameraOffsets": [100, -100]
+      "cameraOffsets": [
+        100,
+        -100
+      ]
     },
     "gf": {
       "zIndex": 10,
-      "position": [430, 190],
+      "position": [
+        750,
+        787
+      ],
       "scale": 0.9,
-      "cameraOffsets": [0, 0]
+      "cameraOffsets": [
+        0,
+        0
+      ]
     }
   },
   "props": [
     {
       "name": "neon-rooftop-nightscape",
       "assetPath": "stages/neon-rooftop",
-      "position": [-900, -700],
+      "position": [
+        -900,
+        -700
+      ],
       "zIndex": -100,
-      "scale": [3000, 1900],
-      "scroll": [0.18, 0.18]
+      "scale": [
+        2,
+        2
+      ],
+      "scroll": [
+        0.18,
+        0.18
+      ]
     }
   ]
 }

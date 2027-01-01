@@ -1,7 +1,7 @@
 name: Draft chart test package
 on:
   push:
-    paths: ["charting/drafts/**", ".github/workflows/draft-test.yml"]
+    paths: ["charting/drafts/**", "mods/**", ".github/workflows/draft-test.yml"]
   workflow_dispatch:
 permissions:
   contents: read
