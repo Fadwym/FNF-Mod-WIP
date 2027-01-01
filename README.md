@@ -34,16 +34,17 @@ The vocal detector uses pYIN pitch/voicing detection and LPC formant estimates. 
 1. Open [GitHub Actions](https://github.com/Fadwym/FNF-Mod-WIP/actions).
 2. Open the newest successful **Midnight Fuse - Validate and Package** run.
 3. Download **Midnight-Fuse-Mod**.
-4. Extract the ZIP once. It contains the `midnight-fuse/` mod folder.
-5. Treat it as a test build, not a finished release.
+4. Inside the downloaded artifact, use **Midnight-Fuse-PeakSlice.zip** for the mod manager. Its `_polymod_meta.json` is at the ZIP root (no extra wrapper folder).
+5. The separate `package/midnight-fuse/` folder is for manual folder installation.
+6. Treat it as a test build, not a finished release.
 
 ## Installing on Android
 
-1. Download and extract **Midnight-Fuse-Mod**.
-2. In Friday Night Funkin', open **Options → Open Data Folder**.
-3. Open the `mods` folder and copy the whole `midnight-fuse` folder inside.
-4. Make sure `_polymod_meta.json` is directly inside `mods/midnight-fuse/`.
-5. Fully close and reopen the game, then check the mod list.
+1. Download **Midnight-Fuse-PeakSlice.zip** from the artifact and extract it once.
+2. Create/open a folder named `midnight-fuse` inside the game's `mods` folder.
+3. Put the ZIP's contents directly inside `mods/midnight-fuse/`.
+4. Make sure `_polymod_meta.json` is directly inside that folder, not inside another nested `midnight-fuse` folder.
+5. Fully close and reopen the game, then check the mod manager.
 
 If **Open Data Folder** is unavailable in your build, don't guess a storage path; check the installation-specific instructions before moving files.
 
