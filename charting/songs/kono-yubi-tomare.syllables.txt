@@ -1,0 +1,5 @@
+# このゆびとまれ - LonePi feat. 重音テト
+# One syllable per line:  TIME SOUND   (examples and rules: ../README.md)
+# Use ? for a time you don't have yet and ~ for a time not yet checked.
+# Audio: このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3 (Fadwym/Example)
+# Lyrics reference: https://utaten.com/lyric/mi26070925/

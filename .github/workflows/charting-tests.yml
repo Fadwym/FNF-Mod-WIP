@@ -1,0 +1,24 @@
+name: Charting checks
+on:
+  push:
+    paths: ["charting/**", ".github/workflows/charting-tests.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  charting:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s charting -v
+      - run: python charting/chart_from_syllables.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: charting-report
+          path: |
+            charting/REPORT.md
+            charting/output/
