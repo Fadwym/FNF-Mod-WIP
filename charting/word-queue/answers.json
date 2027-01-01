@@ -216,6 +216,13 @@
       "split": "don't split",
       "note_direction": "Up",
       "raw": "All (don't split) (Up)"
+    },
+    {
+      "word": "sick",
+      "reading": "Sick",
+      "split": "don't split",
+      "note_direction": "Right",
+      "raw": "Sick (don't split) (Right)"
     }
   ]
 }
