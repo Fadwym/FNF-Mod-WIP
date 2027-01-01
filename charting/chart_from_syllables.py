@@ -114,7 +114,7 @@ def to_chart(notes):
             "notes": {"hard": notes}, "generatedBy": "Midnight Fuse sound dictionary"}
 
 def main():
-    p = argparse.ArgumentParser(description="Check syllable files and build draft charts.")
+    p = argparse.ArgumentParser(description="Check lyric-unit files and build draft charts.")
     p.add_argument("--report", default=HERE / "REPORT.md")
     p.add_argument("--out", default=HERE / "output")
     p.add_argument("--map", default=HERE / "sound_map.json")
@@ -133,7 +133,7 @@ def main():
             Path(a.out).mkdir(parents=True, exist_ok=True)
             target = Path(a.out) / f"{song_id}-chart.json"
             target.write_text(json.dumps(to_chart(result["notes"]), indent=2) + "\n", encoding="utf-8")
-            report.append(f"- Chart written: {result['syllables']} syllables, {len(result['notes'])} notes")
+            report.append(f"- Chart written: {result['words']} words, {len(result['notes'])} notes")
         report.append(f"- Timestamps marked unchecked (`~`): {result['drafts']}")
         report.append("")
     Path(a.report).write_text("\n".join(report), encoding="utf-8")
