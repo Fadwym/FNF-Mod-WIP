@@ -1,0 +1,35 @@
+name: Unstuck word timing
+on:
+  push:
+    paths:
+      - "charting/lyrics/unstuck-lines.json"
+      - "charting/align_unstuck.py"
+      - ".github/workflows/align-unstuck.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Fadwym/Example
+          path: audio-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install audio and alignment tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install demucs==4.0.1 stable-ts soundfile
+      - name: Align words using TTML line boundaries
+        run: python charting/align_unstuck.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unstuck-word-timing
+          path: alignment/
