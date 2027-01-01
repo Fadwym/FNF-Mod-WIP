@@ -1,0 +1,29 @@
+name: Build Unstuck word queue
+on:
+  push:
+    branches: [charting-system]
+    paths:
+      - "charting/lyrics/unstuck-lines.json"
+      - "charting/word-queue/**"
+      - "charting/build_unstuck_word_queue.py"
+      - ".github/workflows/unstuck-word-queue.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install workbook dependency
+        run: python -m pip install openpyxl
+      - name: Generate workbook
+        run: python charting/build_unstuck_word_queue.py
+      - name: Upload workbook
+        uses: actions/upload-artifact@v4
+        with:
+          name: unstuck-word-queue
+          path: charting/unstuck-word-queue.xlsx
+          if-no-files-found: error
+          retention-days: 30
