@@ -181,6 +181,13 @@
       "reading": "back",
       "note_direction": "",
       "raw": "back"
+    },
+    {
+      "word": "And",
+      "reading": "And",
+      "note_direction": "Up",
+      "raw": "Don't split (Up)",
+      "split": "Don't split"
     }
   ]
 }
