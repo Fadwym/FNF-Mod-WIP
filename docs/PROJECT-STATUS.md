@@ -58,3 +58,6 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
 Confirmed by the user: Japanese syllables follow their vowel (`n` alone makes no note).
 The user reports beats and sound effects at the start (song not specified). They get no notes;
 measure all times from the very start of the audio file.
+
+## Timing collected
+- Line 1 starts at about 0:01.9 (user, by ear). Assumed to be Unstuck; not yet confirmed.
