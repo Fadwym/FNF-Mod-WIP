@@ -1,0 +1,6 @@
+{
+  "appId": "com.fadwym.fnfmobilestudio",
+  "appName": "FNF Mobile Studio",
+  "webDir": "mobile-studio",
+  "bundledWebRuntime": false
+}
