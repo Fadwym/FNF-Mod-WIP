@@ -230,6 +230,13 @@
       "split": "don't split",
       "note_direction": "Up",
       "raw": "Was (don't split) (Up)"
+    },
+    {
+      "word": "young",
+      "reading": "Young",
+      "split": "don't split",
+      "note_direction": "down",
+      "raw": "Don't split down"
     }
   ]
 }
