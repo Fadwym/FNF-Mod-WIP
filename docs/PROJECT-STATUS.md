@@ -60,4 +60,4 @@ The user reports beats and sound effects at the start (song not specified). They
 measure all times from the very start of the audio file.
 
 ## Timing collected
-- Line 1 starts at about 0:01.9 (user, by ear). Assumed to be Unstuck; not yet confirmed.
+- このゆびとまれ: line 1 starts at about 0:01.9 (user, by ear).
