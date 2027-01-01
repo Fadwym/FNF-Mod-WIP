@@ -1,0 +1,442 @@
+Unstuck — user-entered note chart
+Submitted: 2027-01-01
+Source: user's exact chart submission in ChatGPT.
+Rules: Preserve each note slot independently. Blank text and "No direction selected" are intentional unfinished values.
+
+Living
+Note 1: LI | RIGHT
+Note 2: Ving | RIGHT
+
+like
+Note 1: Don't split | RIGHT
+
+Sisyphus
+Note 1: Si | RIGHT
+Note 2: sy | RIGHT
+Note 3: phus | DOWN
+
+Broken
+Note 1: Bro | DOWN
+Note 2: Ken | LEFT
+
+record
+Note 1: Re | LEFT
+Note 2: Cord | DOWN
+
+doing
+Note 1: Do | DOWN
+Note 2: Ing | RIGHT
+
+the
+Note 1: The | LEFT
+
+same
+Note 1: Don't split | UP
+
+old
+Note 1: Don't split | DOWN
+
+thing
+Note 1: Don't split | RIGHT
+
+And
+Note 1: Don't split | UP
+
+wake
+Note 1: Don't split | UP
+
+up
+Note 1:  | UP
+
+just
+Note 1: Don't split | DOWN
+
+to
+Note 1:  | DOWN
+
+Do
+Note 1:  | DOWN
+
+it
+Note 1:  | RIGHT
+
+all
+Note 1:  | UP
+
+again
+Note 1: A | UP
+Note 2: Gain | UP
+
+I'm
+Note 1:  | RIGHT
+
+sick
+Note 1:  | RIGHT
+
+of
+Note 1:  | DOWN
+
+If
+Note 1:  | RIGHT
+
+was
+Note 1:  | UP
+
+a
+Note 1:  | UP
+
+young
+Note 1: Don't split | DOWN
+
+bookworm
+Note 1: Book | DOWN
+Note 2: worm | DOWN
+
+girl
+Note 1: Don't split | RIGHT
+
+he'd
+Note 1: Don't split | LEFT
+
+Eat
+Note 1: Don't split | LEFT
+
+Study
+Note 1: Stu | DOWN
+Note 2: dy | RIGHT
+
+Sleep
+Note 1: Don't split | RIGHT
+
+Repeat
+Note 1: Re | LEFT
+Note 2: peat | RIGHT
+
+Watch
+Note 1: Don't split | UP
+
+me
+Note 1:  | LEFT
+
+live
+Note 1:  | RIGHT
+
+linear
+Note 1: Li | RIGHT
+Note 2: Ne | LEFT
+Note 3: Ar | UP
+
+life
+Note 1:  | RIGHT
+
+what's
+Note 1: Same as what | UP
+
+expected
+Note 1: Ex | LEFT
+Note 2: Pec | LEFT
+Note 3: Ted | LEFT
+
+Woah
+Note 1: Wo | DOWN
+Note 2: Ah | UP
+
+I
+Note 1:  | RIGHT
+
+want
+Note 1:  | LEFT
+
+an
+Note 1:  | UP
+
+unfamiliar
+Note 1:  | No direction selected
+
+something
+Note 1:  | No direction selected
+
+reckless
+Note 1:  | No direction selected
+
+totally
+Note 1:  | No direction selected
+
+crazy
+Note 1:  | No direction selected
+
+but
+Note 1:  | No direction selected
+
+Nobody
+Note 1:  | No direction selected
+
+can
+Note 1:  | No direction selected
+
+ever
+Note 1:  | No direction selected
+
+change
+Note 1:  | No direction selected
+
+their
+Note 1:  | No direction selected
+
+way
+Note 1:  | No direction selected
+
+Fall
+Note 1:  | No direction selected
+
+in
+Note 1:  | No direction selected
+
+line
+Note 1:  | No direction selected
+
+Path
+Note 1:  | No direction selected
+
+unchanged
+Note 1:  | No direction selected
+
+till
+Note 1:  | No direction selected
+
+end
+Note 1:  | No direction selected
+
+of
+Note 1:  | DOWN
+
+time
+Note 1:  | No direction selected
+
+We
+Note 1:  | No direction selected
+
+go
+Note 1:  | No direction selected
+
+day
+Note 1:  | No direction selected
+
+by
+Note 1:  | No direction selected
+
+looping
+Note 1:  | No direction selected
+
+through
+Note 1:  | No direction selected
+
+our
+Note 1:  | No direction selected
+
+cycle
+Note 1:  | No direction selected
+
+Wishing
+Note 1:  | No direction selected
+
+we'd
+Note 1:  | No direction selected
+
+break
+Note 1:  | No direction selected
+
+free
+Note 1:  | No direction selected
+
+oh
+Note 1:  | No direction selected
+
+my
+Note 1:  | No direction selected
+
+god
+Note 1:  | No direction selected
+
+Everyday
+Note 1:  | No direction selected
+
+worry
+Note 1:  | No direction selected
+
+bout
+Note 1:  | No direction selected
+
+GPA
+Note 1:  | No direction selected
+
+getting
+Note 1:  | No direction selected
+
+paid
+Note 1:  | No direction selected
+
+Tell
+Note 1:  | No direction selected
+
+does
+Note 1:  | No direction selected
+
+really
+Note 1:  | No direction selected
+
+even
+Note 1:  | No direction selected
+
+matter
+Note 1:  | No direction selected
+
+got
+Note 1:  | No direction selected
+
+leave
+Note 1:  | No direction selected
+
+departed
+Note 1:  | No direction selected
+
+forget
+Note 1:  | No direction selected
+
+things
+Note 1:  | No direction selected
+
+knew
+Note 1:  | No direction selected
+
+Will
+Note 1:  | No direction selected
+
+be
+Note 1:  | No direction selected
+
+right
+Note 1: Don't split | RIGHT
+
+back
+Note 1: Don't split | No direction selected
+
+where
+Note 1:  | No direction selected
+
+started
+Note 1:  | No direction selected
+
+Could
+Note 1:  | No direction selected
+
+get
+Note 1:  | No direction selected
+
+unstuck
+Note 1:  | No direction selected
+
+you
+Note 1:  | No direction selected
+
+There's
+Note 1:  | No direction selected
+
+about
+Note 1:  | No direction selected
+
+Did
+Note 1:  | No direction selected
+
+find
+Note 1:  | No direction selected
+
+key
+Note 1:  | No direction selected
+
+grow
+Note 1:  | No direction selected
+
+wings
+Note 1:  | No direction selected
+
+fly
+Note 1:  | No direction selected
+
+I'll
+Note 1:  | No direction selected
+
+let
+Note 1:  | No direction selected
+
+guide
+Note 1:  | No direction selected
+
+take
+Note 1:  | No direction selected
+
+far
+Note 1:  | No direction selected
+
+away
+Note 1:  | No direction selected
+
+from
+Note 1:  | No direction selected
+
+How
+Note 1:  | No direction selected
+
+stop
+Note 1:  | No direction selected
+
+being
+Note 1:  | No direction selected
+
+need
+Note 1:  | No direction selected
+
+say
+Note 1:  | No direction selected
+
+word
+Note 1:  | No direction selected
+
+don't
+Note 1:  | No direction selected
+
+gotta
+Note 1:  | No direction selected
+
+bouta
+Note 1:  | No direction selected
+
+care
+Note 1:  | No direction selected
+
+freedom
+Note 1:  | No direction selected
+
+lies
+Note 1:  | No direction selected
+
+underwater
+Note 1:  | No direction selected
+
+that
+Note 1:  | No direction selected
+
+never
+Note 1:  | No direction selected
+
+mattered
+Note 1:  | No direction selected
+
+wanna
+Note 1:  | No direction selected
+
+world
+Note 1:  | No direction selected
+
+discarded
+Note 1:  | No direction selected
