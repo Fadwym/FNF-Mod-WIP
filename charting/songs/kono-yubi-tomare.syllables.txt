@@ -1,9 +1,10 @@
-# このゆびとまれ — whole-word timing draft
-# One entry = one complete romanized lyric word. Never split into mora or syllables.
+# このゆびとまれ — romanized word-onset timestamps
+# The generator splits each romanized word into Japanese mora and creates one note per mora.
 # Timing source: uploaded timestamp transcript; word positions are evenly estimated
 # inside the corresponding lyric-line windows. All times are unchecked (~) and need
-# audio playtesting. Direction rule: one note per whole word, using its final vowel
-# (a=UP, i=RIGHT, u=DOWN, e=LEFT, o=DOWN). Both characters receive each note.
+# audio playtesting. Mora times are estimated between each word onset and the next.
+# Lane rule: a=UP, i=RIGHT, u=DOWN, e=LEFT, o=DOWN. ん inherits the previous
+# mora's lane; small っ inherits the next mora's lane. Both characters receive each note.
 
 ~2.12 mayoi
 ~2.92 wa
