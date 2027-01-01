@@ -209,6 +209,13 @@
       "split": "Don't split",
       "note_direction": "Down",
       "raw": "Don't split (Down)"
+    },
+    {
+      "word": "all",
+      "reading": "All",
+      "split": "don't split",
+      "note_direction": "Up",
+      "raw": "All (don't split) (Up)"
     }
   ]
 }
