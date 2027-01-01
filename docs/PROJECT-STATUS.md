@@ -63,3 +63,7 @@ measure all times from the very start of the audio file.
 - このゆびとまれ: line 1 starts at about 0:01.9 (user, by ear).
 - Line 2 starts at about 0:05.8. A draft chart of line 1 only is in `charting/drafts/` (evenly spaced, not checked in game).
 - Playtest 1: the draft was "a bit late" in game. Line 1 moved 200 ms earlier (first note 1.7 s).
+
+## Word timing tool
+`charting/align.py` (workflow "Word timing") estimates word times for the Japanese song from
+`charting/lyrics/kono-yubi-tomare.txt`, which the user adds. The user is fine with that being public.
