@@ -31,3 +31,15 @@ Sing RIGHT: body leans right, head and gaze face left. Applies to idle too.
    overwrite the new chart. Keep both lines until both songs are ready.
 3. Fix stage and positions as a separate change, then the sprites.
 4. Check permission for both songs and fill in `CREDITS.md`.
+
+## Unstuck: where we are
+- The user pasted the lyrics in chat on 1 January 2027. They are deliberately not stored
+  here, so keep your own copy.
+- Next: start and end times for each line of Verse 1. The chart data then holds only
+  times and directions, and evenly spaced times within a line are a draft to correct.
+
+## Open sound decisions (English)
+- The vowel in "day": the lists put `ay` under UP and `ei` under LEFT.
+- The vowel in "saw": not mapped.
+- The vowel in "her": not mapped.
+- The vowel in "boy": not mapped.
