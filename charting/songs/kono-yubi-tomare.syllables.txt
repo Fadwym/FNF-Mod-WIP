@@ -1,5 +1,65 @@
-# このゆびとまれ - LonePi feat. 重音テト
-# One syllable per line:  TIME SOUND   (examples and rules: ../README.md)
-# Use ? for a time you don't have yet and ~ for a time not yet checked.
-# Audio: このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3 (Fadwym/Example)
-# Lyrics reference: https://utaten.com/lyric/mi26070925/
+# このゆびとまれ — provisional first four lyric lines
+# Timings are rough estimates from the uploaded timestamp transcript; ~ means unverified.
+# Romaji follows charting/lyrics/Lyrics. One Japanese mora per line.
+# Recheck against audio before treating as final.
+# mayoi wa suteru made tsuite kuru
+~2.00 ma
+~2.21 yo
+~2.43 i
+~2.64 wa
+~2.86 su
+~3.07 te
+~3.29 ru
+~3.50 ma
+~3.71 de
+~3.93 tsu
+~4.14 i
+~4.36 te
+~4.57 ku
+~4.79 ru
+# mushin de yaranakya temoto ga kuruu
+~5.00 mu
+~5.27 shi
+~5.53 n
+~5.80 de
+~6.07 ya
+~6.33 ra
+~6.60 na
+~6.87 kya
+~7.13 te
+~7.40 mo
+~7.67 to
+~7.93 ga
+~8.20 ku
+~8.47 ru
+~8.73 u
+# kusai mono ni futa o suru you ni
+~9.00 ku
+~9.29 sa
+~9.57 i
+~9.86 mo
+~10.14 no
+~10.43 ni
+~10.71 fu
+~11.00 ta
+~11.29 o
+~11.57 su
+~11.86 ru
+~12.14 yo
+~12.43 u
+~12.71 ni
+# dekiru dake oku made oshikonda
+~13.00 de
+~13.43 ki
+~13.86 ru
+~14.29 da
+~14.71 ke
+~15.14 o
+~15.57 ku
+~16.00 ma
+~16.43 de
+~16.86 o
+~17.29 shi
+~17.71 ko
+~18.14 n
+~18.57 da
