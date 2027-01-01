@@ -195,6 +195,13 @@
       "split": "Don't split",
       "note_direction": "Up",
       "raw": "Don't split (Up)"
+    },
+    {
+      "word": "up",
+      "reading": "up",
+      "split": "Don't split",
+      "note_direction": "Down",
+      "raw": "Don't split (Down)"
     }
   ]
 }
