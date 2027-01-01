@@ -52,21 +52,35 @@ def check_chart(song_id):
     if not isinstance(notes,list) or len(notes)<16:
         ERRORS.append(f"{song_id} Hard chart has too few notes."); return
     previous=-1
+    seen=set()
+    last_by_lane={}
     for note in notes:
         t,d=note.get("t"),note.get("d")
         if not isinstance(t,(int,float)) or t<previous:
             ERRORS.append(f"{song_id} notes are not timestamp-sorted."); break
         previous=t
-        if d not in range(8): ERRORS.append(f"{song_id} has invalid lane {d}."); break
+        if d not in range(8):
+            ERRORS.append(f"{song_id} has invalid lane {d}."); break
+        key=(t,d)
+        if key in seen:
+            ERRORS.append(f"{song_id} has an exact duplicate note at {t}ms lane {d}."); break
+        seen.add(key)
+        if d in last_by_lane and t-last_by_lane[d]<105:
+            ERRORS.append(f"{song_id} has repeated lane {d} notes less than 105ms apart.")
+            break
+        last_by_lane[d]=t
     grouped={}
     for n in notes: grouped.setdefault(n["t"],set()).add(n["d"])
     for t,lanes in grouped.items():
-        if len(lanes)!=2 or not any(x<4 for x in lanes) or not any(x>=4 for x in lanes):
-            ERRORS.append(f"{song_id} note at {t}ms is not synchronized.")
-            break
+        bases={lane % 4 for lane in lanes}
+        for base in bases:
+            if base not in lanes or base+4 not in lanes:
+                ERRORS.append(f"{song_id} note at {t}ms is not synchronized across both characters.")
+                break
+        if ERRORS: break
     if chart.get("scrollSpeed",{}).get("hard",0)<1.5:
         ERRORS.append(f"{song_id} Hard scroll speed must be at least 1.5x.")
-    print(f"OK vocal chart {song_id}: {len(notes)} notes; hard only")
+    print(f"OK multi-detector chart {song_id}: {len(notes)} notes; hard only; duplicates checked")
 
 def main():
     for base in (ROOT/"data",MOD):
