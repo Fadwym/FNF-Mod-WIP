@@ -19,7 +19,7 @@ The deployed app URL will be:
 
 `https://fadwym.github.io/FNF-Mod-WIP/`
 
-For GitHub Pages, open repository **Settings → Pages**, set **Source** to **GitHub Actions**, and let the Mobile Studio Pages workflow deploy. Then open the URL in Chrome and use **Install app** or Chrome's **⋮ → Add to Home screen**.
+The Pages workflow attempts to enable GitHub Pages automatically. If GitHub asks for setup, open repository **Settings → Pages** and set **Source** to **GitHub Actions**. Then let the Mobile Studio Pages workflow deploy. Then open the URL in Chrome and use **Install app** or Chrome's **⋮ → Add to Home screen**.
 
 ## How to use
 
