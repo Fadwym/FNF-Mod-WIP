@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "matching_rule": "case-sensitive exact spelling; every matching occurrence is answered together",
+  "answers": [
+    {
+      "word": "Living",
+      "reading": "LI Ving",
+      "note_direction": "",
+      "raw": "LI Ving"
+    },
+    {
+      "word": "like",
+      "reading": "Like",
+      "note_direction": "RIGHT",
+      "raw": "Like (RIGHT)"
+    },
+    {
+      "word": "Sisyphus",
+      "reading": "Si sy phus",
+      "note_direction": "",
+      "raw": "Si sy phus"
+    },
+    {
+      "word": "Broken",
+      "reading": "Bro ken",
+      "note_direction": "",
+      "raw": "Bro ken"
+    },
+    {
+      "word": "record",
+      "reading": "Re cord",
+      "note_direction": "",
+      "raw": "Re cord"
+    },
+    {
+      "word": "doing",
+      "reading": "Do ing",
+      "note_direction": "",
+      "raw": "Do ing"
+    },
+    {
+      "word": "the",
+      "reading": "The",
+      "note_direction": "",
+      "raw": "The"
+    },
+    {
+      "word": "same",
+      "reading": "Same",
+      "note_direction": "UP",
+      "raw": "Same (UP)"
+    },
+    {
+      "word": "old",
+      "reading": "Old",
+      "note_direction": "Down",
+      "raw": "Old (Down)"
+    },
+    {
+      "word": "thing",
+      "reading": "Thing",
+      "note_direction": "right",
+      "raw": "Thing (right)"
+    },
+    {
+      "word": "I",
+      "reading": "I",
+      "note_direction": "",
+      "raw": "I"
+    },
+    {
+      "word": "thought",
+      "reading": "Thought",
+      "note_direction": "Down",
+      "raw": "Thought (Down)"
+    },
+    {
+      "word": "I'd",
+      "reading": "I'd",
+      "note_direction": "Right",
+      "raw": "I'd (Right)"
+    },
+    {
+      "word": "live",
+      "reading": "Live",
+      "note_direction": "right",
+      "raw": "Live (right)"
+    },
+    {
+      "word": "this",
+      "reading": "This",
+      "note_direction": "right",
+      "raw": "This (right)"
+    },
+    {
+      "word": "life",
+      "reading": "Life",
+      "note_direction": "Right",
+      "raw": "Life (Right)"
+    },
+    {
+      "word": "I'm",
+      "reading": "I'm",
+      "note_direction": "Right",
+      "raw": "I'm (Right)"
+    },
+    {
+      "word": "living",
+      "reading": "Li-ving",
+      "note_direction": "",
+      "raw": "Li-ving"
+    },
+    {
+      "word": "without",
+      "reading": "With out",
+      "note_direction": "",
+      "raw": "With out"
+    },
+    {
+      "word": "you",
+      "reading": "you",
+      "note_direction": "",
+      "raw": "you"
+    },
+    {
+      "word": "are",
+      "reading": "are",
+      "note_direction": "",
+      "raw": "are"
+    },
+    {
+      "word": "just",
+      "reading": "just",
+      "note_direction": "",
+      "raw": "just"
+    },
+    {
+      "word": "another",
+      "reading": "A no ther",
+      "note_direction": "",
+      "raw": "A no ther"
+    },
+    {
+      "word": "day",
+      "reading": "day",
+      "note_direction": "",
+      "raw": "day"
+    },
+    {
+      "word": "again",
+      "reading": "A gain",
+      "note_direction": "",
+      "raw": "A gain"
+    },
+    {
+      "word": "know",
+      "reading": "know",
+      "note_direction": "",
+      "raw": "know"
+    },
+    {
+      "word": "Will",
+      "reading": "Will",
+      "note_direction": "",
+      "raw": "Will"
+    },
+    {
+      "word": "be",
+      "reading": "be",
+      "note_direction": "",
+      "raw": "be"
+    },
+    {
+      "word": "right",
+      "reading": "right",
+      "note_direction": "RIGHT",
+      "raw": "right (RIGHT)"
+    },
+    {
+      "word": "back",
+      "reading": "back",
+      "note_direction": "",
+      "raw": "back"
+    }
+  ]
+}
