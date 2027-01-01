@@ -251,6 +251,13 @@
       "split": "don't split",
       "note_direction": "RIGHT",
       "raw": "Don't split — RIGHT"
+    },
+    {
+      "word": "he'd",
+      "reading": "he'd",
+      "split": "don't split",
+      "note_direction": "LEFT",
+      "raw": "LEFT"
     }
   ]
 }
