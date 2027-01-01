@@ -272,6 +272,13 @@
       "split": "Stu dy",
       "note_direction": "down + right",
       "raw": "Stu dy down + right"
+    },
+    {
+      "word": "Sleep",
+      "reading": "Sleep",
+      "split": "don't split",
+      "note_direction": "RIGHT",
+      "raw": "RIGHT"
     }
   ]
 }
