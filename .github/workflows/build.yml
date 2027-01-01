@@ -39,7 +39,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Detect sung vowels and generate Hard-only charts
+      - name: Detect vocals, percussion and instruments; generate Hard-only charts
         run: |
           python scripts/chart_unstuck.py --audio "audio-source/Unstuck.mp3" --song-id "midnight-fuse" --song-name "Unstuck" --artist "Unstuck" --scroll-speed 2.0
           python scripts/chart_unstuck.py --audio "audio-source/このゆびとまれ - LonePi feat.重音テト_花隈千冬.mp3" --song-id "kono-yubi-tomare" --song-name "このゆびとまれ" --artist "LonePi feat. 重音テト & 花隈千冬" --scroll-speed 2.0
