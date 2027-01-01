@@ -1,7 +1,7 @@
 name: Word timing
 on:
   push:
-    paths: ["charting/lyrics/**", "charting/align.py", ".github/workflows/align.yml"]
+    paths: ["charting/lyrics/kono-yubi-tomare.txt", "charting/align.py", ".github/workflows/align.yml"]
   workflow_dispatch:
 permissions:
   contents: read
