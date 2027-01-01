@@ -279,6 +279,13 @@
       "split": "don't split",
       "note_direction": "RIGHT",
       "raw": "RIGHT"
+    },
+    {
+      "word": "Repeat",
+      "reading": "Re peat",
+      "split": "Re peat",
+      "note_direction": "left + right",
+      "raw": "Re peat left + right"
     }
   ]
 }
