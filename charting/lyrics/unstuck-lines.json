@@ -1,0 +1,290 @@
+{
+  "title": "Unstuck",
+  "artists": [
+    "BBpanzu",
+    "starxrayne"
+  ],
+  "duration": 205.543,
+  "timing_source": "BetterLyrics TTML supplied by the user; line-level timestamps",
+  "audio_source": "Fadwym/Example/Unstuck.mp3",
+  "segments": [
+    {
+      "line": 1,
+      "start": 18.221,
+      "end": 19.711,
+      "text": "Living like Sisyphus"
+    },
+    {
+      "line": 2,
+      "start": 20.211,
+      "end": 22.631,
+      "text": "Broken record doing the same old thing"
+    },
+    {
+      "line": 3,
+      "start": 23.134,
+      "end": 24.634,
+      "text": "And wake up just to"
+    },
+    {
+      "line": 4,
+      "start": 24.664,
+      "end": 25.864,
+      "text": "Do it all again"
+    },
+    {
+      "line": 5,
+      "start": 26.054,
+      "end": 26.954,
+      "text": "I'm sick of"
+    },
+    {
+      "line": 6,
+      "start": 27.554,
+      "end": 28.579,
+      "text": "Living like Sisyphus"
+    },
+    {
+      "line": 7,
+      "start": 29.084,
+      "end": 31.334,
+      "text": "If Sisyphus was a young bookworm girl he'd"
+    },
+    {
+      "line": 8,
+      "start": 31.364,
+      "end": 33.374,
+      "text": "Eat Study Sleep Repeat"
+    },
+    {
+      "line": 9,
+      "start": 33.564,
+      "end": 35.422,
+      "text": "Eat Study Sleep Repeat"
+    },
+    {
+      "line": 10,
+      "start": 35.824,
+      "end": 37.624,
+      "text": "Watch me live a linear life"
+    },
+    {
+      "line": 11,
+      "start": 38.114,
+      "end": 39.914,
+      "text": "Watch me live a linear life"
+    },
+    {
+      "line": 12,
+      "start": 40.324,
+      "end": 42.544,
+      "text": "Doing what's expected of me",
+      "kind": "main"
+    },
+    {
+      "line": 12,
+      "start": 43.104,
+      "end": 44.588,
+      "text": "Woah woah",
+      "kind": "background"
+    },
+    {
+      "line": 13,
+      "start": 44.792,
+      "end": 46.569,
+      "text": "I want an unfamiliar life"
+    },
+    {
+      "line": 14,
+      "start": 46.952,
+      "end": 48.878,
+      "text": "I want an unfamiliar life"
+    },
+    {
+      "line": 15,
+      "start": 49.212,
+      "end": 53.156,
+      "text": "Doing something reckless and totally crazy, but"
+    },
+    {
+      "line": 16,
+      "start": 53.662,
+      "end": 57.922,
+      "text": "Nobody can ever change their way"
+    },
+    {
+      "line": 17,
+      "start": 57.922,
+      "end": 62.304,
+      "text": "Nobody can ever change their way"
+    },
+    {
+      "line": 18,
+      "start": 63.102,
+      "end": 64.002,
+      "text": "Fall in line"
+    },
+    {
+      "line": 19,
+      "start": 64.332,
+      "end": 66.132,
+      "text": "Path unchanged till end of time"
+    },
+    {
+      "line": 20,
+      "start": 66.582,
+      "end": 69.212,
+      "text": "We go day by day looping through our cycle"
+    },
+    {
+      "line": 21,
+      "start": 69.302,
+      "end": 72.482,
+      "text": "Wishing we'd break free oh my god"
+    },
+    {
+      "line": 22,
+      "start": 71.832,
+      "end": 74.322,
+      "text": "Everyday I worry bout my GPA"
+    },
+    {
+      "line": 23,
+      "start": 74.322,
+      "end": 76.432,
+      "text": "Everyday I worry bout getting paid"
+    },
+    {
+      "line": 24,
+      "start": 76.641,
+      "end": 78.08,
+      "text": "Tell me does it really even matter"
+    },
+    {
+      "line": 25,
+      "start": 78.65,
+      "end": 80.251,
+      "text": "Tell me do I really even matter"
+    },
+    {
+      "line": 26,
+      "start": 80.866,
+      "end": 82.74,
+      "text": "If I got to leave it all departed"
+    },
+    {
+      "line": 27,
+      "start": 83.28,
+      "end": 85.287,
+      "text": "And just forget all the things I knew"
+    },
+    {
+      "line": 28,
+      "start": 85.49,
+      "end": 87.33,
+      "text": "Will I be right back where I started"
+    },
+    {
+      "line": 29,
+      "start": 87.41,
+      "end": 89.739,
+      "text": "Could I get unstuck like you"
+    },
+    {
+      "line": 30,
+      "start": 107.68,
+      "end": 110.16,
+      "text": "There's something about you"
+    },
+    {
+      "line": 31,
+      "start": 110.16,
+      "end": 111.93,
+      "text": "Did you find the key"
+    },
+    {
+      "line": 32,
+      "start": 112.62,
+      "end": 116.521,
+      "text": "Could I grow wings and fly oh"
+    },
+    {
+      "line": 33,
+      "start": 116.75,
+      "end": 118.99,
+      "text": "I'll let you guide the way"
+    },
+    {
+      "line": 34,
+      "start": 119.28,
+      "end": 123,
+      "text": "And you can take me far away from me"
+    },
+    {
+      "line": 35,
+      "start": 124.01,
+      "end": 126.53,
+      "text": "How can I stop being me"
+    },
+    {
+      "line": 36,
+      "start": 128.73,
+      "end": 131.075,
+      "text": "I need you to say the word"
+    },
+    {
+      "line": 37,
+      "start": 134.46,
+      "end": 135.68,
+      "text": "Say the word"
+    },
+    {
+      "line": 38,
+      "start": 135.68,
+      "end": 137.8,
+      "text": "I don't gotta worry bouta GPA"
+    },
+    {
+      "line": 39,
+      "start": 138.052,
+      "end": 139.91,
+      "text": "I don't gotta care bout getting paid"
+    },
+    {
+      "line": 40,
+      "start": 140.21,
+      "end": 141.815,
+      "text": "Tell me freedom lies underwater"
+    },
+    {
+      "line": 41,
+      "start": 142.42,
+      "end": 144.52,
+      "text": "Tell me that it never even mattered"
+    },
+    {
+      "line": 42,
+      "start": 144.66,
+      "end": 146.1,
+      "text": "I really wanna leave it all departed"
+    },
+    {
+      "line": 43,
+      "start": 146.56,
+      "end": 148.96,
+      "text": "And just forget all the things I knew"
+    },
+    {
+      "line": 44,
+      "start": 148.884,
+      "end": 150.384,
+      "text": "Let our old world discarded"
+    },
+    {
+      "line": 45,
+      "start": 150.829,
+      "end": 153.46,
+      "text": "I will get unstuck like you..."
+    }
+  ]
+}
