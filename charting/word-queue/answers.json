@@ -293,6 +293,13 @@
       "split": "don't split",
       "note_direction": "UP",
       "raw": "UP"
+    },
+    {
+      "word": "linear",
+      "reading": "Li Ne Ar",
+      "split": "Li Ne Ar",
+      "note_direction": "right + left + Up",
+      "raw": "Li Ne Ar  right + left + Up"
     }
   ]
 }
