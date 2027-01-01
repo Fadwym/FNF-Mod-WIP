@@ -286,6 +286,13 @@
       "split": "Re peat",
       "note_direction": "left + right",
       "raw": "Re peat left + right"
+    },
+    {
+      "word": "Watch",
+      "reading": "Watch",
+      "split": "don't split",
+      "note_direction": "UP",
+      "raw": "UP"
     }
   ]
 }
