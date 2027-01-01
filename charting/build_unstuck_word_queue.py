@@ -19,21 +19,26 @@ for segment in source["segments"]:
             "line": segment["line"],
             "kind": segment.get("kind", "main"),
             "word": token,
-            "answer": answers.get(token)
+            "answer": answers.get(token),
+            "excluded": len(token) == 2
         })
 
 counts = Counter(x["word"] for x in occurrences)
-first_seen = list(dict.fromkeys(x["word"] for x in occurrences))
+first_seen = list(dict.fromkeys(x["word"] for x in occurrences if not x["excluded"]))
 answered = [w for w in first_seen if w in answers]
 unanswered = [w for w in first_seen if w not in answers]
 unanswered_occurrences = sum(counts[w] for w in unanswered)
+excluded_words = list(dict.fromkeys(x["word"] for x in occurrences if x["excluded"]))
+excluded_occurrences = sum(1 for x in occurrences if x["excluded"])
 
 wb = Workbook()
 progress = wb.active
 progress.title = "Progress"
 progress.append(["Unstuck word questionnaire", "Value"])
 progress.append(["Word occurrences in this lyric source", len(occurrences)])
-progress.append(["Distinct exact-spelling words", len(first_seen)])
+progress.append(["Distinct eligible words (2-letter words excluded)", len(first_seen)])
+progress.append(["Excluded 2-letter spellings", len(excluded_words)])
+progress.append(["Excluded 2-letter occurrences", excluded_occurrences])
 progress.append(["Answered exact-spelling categories", len(answered)])
 progress.append(["Unanswered unique words", len(unanswered)])
 progress.append(["Unanswered word occurrences", unanswered_occurrences])
@@ -46,7 +51,7 @@ allws = wb.create_sheet("All word occurrences")
 allws.append(["Position", "Lyric line", "Vocal kind", "Exact spelling", "Status", "Saved reading", "Note direction", "Raw saved answer"])
 for item in occurrences:
     a=item["answer"]
-    allws.append([item["position"],item["line"],item["kind"],item["word"],"Answered" if a else "Unanswered",a.get("reading","") if a else "",a.get("note_direction","") if a else "",a.get("raw","") if a else ""])
+    allws.append([item["position"],item["line"],item["kind"],item["word"],"Excluded (2 letters)" if item["excluded"] else ("Answered" if a else "Unanswered"),a.get("reading","") if a else "",a.get("note_direction","") if a else "",a.get("raw","") if a else ""])
 
 queue = wb.create_sheet("Unanswered unique words")
 queue.append(["Queue order", "Exact spelling", "Occurrences", "Lyric lines"])
@@ -78,6 +83,8 @@ wb.save(out)
 print(json.dumps({
     "word_occurrences":len(occurrences),
     "distinct_words":len(first_seen),
+    "excluded_two_letter_spellings":excluded_words,
+    "excluded_two_letter_occurrences":excluded_occurrences,
     "answered_categories":len(answered),
     "unanswered_unique":len(unanswered),
     "unanswered_occurrences":unanswered_occurrences,
