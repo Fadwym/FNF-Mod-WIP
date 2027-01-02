@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151f"><meta name="description" content="A mobile-first Friday Night Funkin' Mod Studio"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"><link rel="preload" href="./assets/vcr.ttf" as="font" type="font/ttf" crossorigin><title>FNF Mod Studio</title></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17151f"><meta name="description" content="A mobile-first Friday Night Funkin' Mod Studio"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="preload" href="./assets/vcr.ttf" as="font" type="font/ttf" crossorigin><title>FNF Mod Studio</title></head>
 <body><div class="bg-grid" aria-hidden="true"></div><header class="topbar"><a class="brand" href="#" aria-label="FNF Mod Studio"><span class="brandmark">FNF</span><span class="brand-copy"><b>FRIDAY NIGHT FUNKIN'</b><small>MOD STUDIO</small></span></a><span id="saveState" class="save-state">NO PROJECT</span></header>
 <main class="studio"><section class="welcome" id="welcome"><div class="hero"><div class="hero-kicker">FULL MOD WORKSPACE</div><h1>YOUR MOD.<br><em>YOUR RULES.</em></h1><p>IMPORT • EXPLORE • EDIT • EXPORT</p><div class="hero-arrows"><i>←</i><i>↓</i><i>↑</i><i>→</i></div></div><div class="card"><div class="section-label">OPEN A PROJECT <span>ZIP / FOLDER</span></div><label class="import-drop" for="zipInput"><b>▣ IMPORT MOD ZIP</b><small>Psych Engine • Codename Engine • Official FNF • other ZIP projects</small><span>Choose a .zip file</span><input id="zipInput" type="file" accept=".zip,application/zip"></label><label class="import-drop folder-drop" for="folderInput"><b>▤ OPEN MOD FOLDER</b><small>Choose a folder from your device (browser support varies)</small><span>Select folder</span><input id="folderInput" type="file" webkitdirectory multiple></label><div class="divider"></div><button id="newProject" class="secondary wide">＋ CREATE EMPTY WORKSPACE</button><p class="note">Your files stay in this browser session until you export a ZIP. Keep a backup of your original mod. Large mods may use substantial phone memory.</p></div></section>
 <section id="workspace" class="workspace hidden"><div class="projectbar"><div class="project-ident"><span class="project-icon">▣</span><div><strong id="projectName">Untitled Mod</strong><small id="projectFormat">FORMAT NOT DETECTED</small></div></div><div class="project-actions"><button id="exportZip" class="primary">⇩ EXPORT ZIP</button><button id="closeProject" class="secondary">CLOSE</button></div></div>
@@ -9,4 +9,21 @@
 <section id="panel-overview" class="studio-panel"><div class="card"><div class="section-label">PROJECT OVERVIEW <span id="overviewEngine">UNKNOWN</span></div><h2 id="overviewTitle">Untitled Mod</h2><p id="overviewDescription">Import a project to inspect its structure.</p><div id="formatDetails" class="format-details"></div><div class="section-label">DETECTED CONTENT</div><div id="contentStats" class="stats-grid"></div><p class="note">Format detection is based on files and metadata. It does not guarantee every engine feature can be previewed or executed in the browser. Unknown files remain in the project and can be downloaded or preserved on export.</p></div></section>
 <section id="panel-chart" class="studio-panel"><div class="card"><div class="section-label">CHART FILES <span>JSON</span></div><p>Detected chart JSON files appear here. Open one to edit its complete data in the file editor. The original path is preserved on export.</p><div id="chartList" class="chart-list"><p class="empty-hint">No chart files detected yet.</p></div></div></section>
 </section></main><footer><span>FNF MOD STUDIO</span><span>NOT AFFILIATED WITH NEWGROUNDS OR THE FRIDAY NIGHT FUNKIN' TEAM.</span></footer>
-<script src="./assets/jszip.min.js"></script><script src="./app.js"></script></body></html>
+<script>
+(async()=>{
+ try{
+  if('serviceWorker' in navigator){
+   const regs=await navigator.serviceWorker.getRegistrations();
+   await Promise.all(regs.map(r=>r.unregister()));
+  }
+  if('caches' in window){
+   const keys=await caches.keys();
+   await Promise.all(keys.map(k=>caches.delete(k)));
+  }
+ }catch(e){console.warn('Cache migration:',e)}
+ const load=(src)=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.body.appendChild(s)});
+ const css=document.createElement('link');css.rel='stylesheet';css.href='./style.css?v=20270102-modstudio';document.head.appendChild(css);
+ try{await load('./assets/jszip.min.js?v=20270102-modstudio');await load('./app.js?v=20270102-modstudio')}
+ catch(e){console.error(e);document.body.insertAdjacentHTML('beforeend','<p style="padding:16px;color:white">Mod Studio could not load its editor files. Please reload this page.</p>')}
+})();
+</script></body></html>

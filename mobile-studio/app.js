@@ -69,3 +69,6 @@ $('exportZip').onclick=exportProject;$('saveFile').onclick=saveSelected;$('rever
 $('closeProject').onclick=()=>{if(state.dirty.size&&!confirm('You have edits not exported. Close this project anyway?'))return;state.files.clear();state.originals.clear();state.dirty.clear();state.projectOpen=false;$('workspace').classList.add('hidden');$('welcome').classList.remove('hidden');setStatus('NO PROJECT')};
 $('newProject').onclick=()=>{state.files.clear();state.originals.clear();state.dirty.clear();const meta={title:'New FNF Mod',description:'Created with FNF Mod Studio',contributors:[],api_version:'0.7.0',mod_version:'1.0.0'};state.files.set('_polymod_meta.json',new Blob([JSON.stringify(meta,null,2)],{type:'application/json'}));state.files.set('README.txt',new Blob(['New mod workspace. Add your assets, charts, scripts and metadata here.'],{type:'text/plain'}));for(const [p,b] of state.files)state.originals.set(p,b);openProject('New FNF Mod')};
 })();
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js?v=20270102-modstudio').catch(e=>console.warn('Offline cache unavailable:',e));
+}
