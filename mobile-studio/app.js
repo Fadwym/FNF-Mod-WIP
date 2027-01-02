@@ -11,7 +11,7 @@ function setStatus(s){$('saveState').textContent=s}
 function cleanPath(p){return String(p).replace(/\\/g,'/').replace(/^\/+/, '').split('/').filter(x=>x&&x!=='.'&&x!=='..').join('/')}
 function detect(){
  const paths=[...state.files.keys()].map(x=>x.toLowerCase()),has=x=>paths.some(p=>p.endsWith(x));
- const psych=has('mods/psychengine.lua')||has('mods/psychengine.json')||has('mods/psychengine.xml')||paths.some(p=>p.includes('/mods/')&&p.endsWith('pack.json'))||has('mods/README.md');
+ const psych=has('mods/psychengine.lua')||has('mods/psychengine.json')||has('mods/psychengine.xml')||paths.some(p=>/(^|\\/)pack\\.json$/.test(p)&&/(^|\\/)mods\\//.test(p))||has('mods/README.md');
  const codename=has('mods/mod.json')||has('mod.json')||paths.some(p=>p.includes('codename')&&p.endsWith('.json'))||has('data/mod.json');
  const official=has('polymod.mod.json')||has('_polymod_meta.json')||has('project.xml')||has('funkin.mod.json')||paths.some(p=>p.includes('/data/songs/')&&p.endsWith('-metadata.json'));
  const hits=[psych?'Psych Engine':null,codename?'Codename Engine':null,official?'Official FNF / Polymod':null].filter(Boolean);
