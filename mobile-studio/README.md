@@ -1,38 +1,42 @@
-# FNF Mobile Studio
+# FNF Mod Studio
 
-A mobile-first PWA for making and editing Friday Night Funkin' charts.
+A mobile-first browser/PWA workspace for importing and editing complete Friday Night Funkin' mod projects.
 
-## Simple workflow
+## Supported project families
 
-1. **Song:** choose an MP3, WAV or OGG, listen to it, set song name, BPM and difficulty. You can also import an existing chart JSON.
-2. **Edit chart:** use the vertical four-lane chart. Time runs downward. Scrolling the chart is safe by default. Turn on **PLACE** before tapping an empty lane to add a note. Tap a note to select it; drag it vertically or to another lane to move it. Use zoom and the millisecond jump controls to navigate precisely.
-3. **Export:** export chart JSON, save a studio backup, or create a starter mod ZIP.
+The workspace is designed to recognize and preserve projects from:
+- **Psych Engine**
+- **Codename Engine**
+- **Official FNF / Polymod**
 
-## Controls
+Detection is heuristic and based on common metadata and directory signatures. A label is a best-effort identification, not proof that every engine feature is supported. If signatures overlap, the workspace reports multiple signatures rather than silently converting the project.
 
-- Arrow lanes: left, down, up, right.
-- Empty chart space does not create notes unless **PLACE** mode is enabled. This prevents accidental notes while scrolling.
-- Tap an existing note to select it; drag it to change its time and lane.
-- Use **− / +** to zoom the timeline and **JUMP TO TIME (MS)** to seek to an exact timestamp.
-- Playback speed can be reduced to 0.25×; chart timestamps remain in the original audio timebase.
-- Drag a note to change its time and lane.
-- Selected notes can have their time, lane and hold length edited below the chart.
-- Undo, redo, duplicate, delete and mirrored player notes are available in the chart section.
-- Play the song from the chart section to hear it while viewing the notes. Playback speed is adjustable without rewriting note timestamps. During playback, notes appear in the embedded playtest preview. Tap the receptors to register hits.
+## Current workflow
 
-## Android
+1. **Import** a mod as a ZIP archive, or choose a folder where the browser supports directory selection.
+2. **Explore** the full file list and search paths.
+3. **Edit** text, JSON, XML, scripts and configuration files in the built-in editor. Images and audio can be previewed. Other file types are preserved unchanged and can be downloaded.
+4. **Charts** lists likely chart/song JSON files for quick access; opening one takes you to its original file.
+5. **Export ZIP** rebuilds the project with the same relative paths, retaining files that were not edited.
 
-The PWA is intended to be deployed at `https://fadwym.github.io/FNF-Mod-WIP/`. Open it in Chrome and use **Install app** or **⋮ → Add to Home screen**. An Android APK workflow is also configured in the repository; test the APK on a real device before treating it as a release.
+The app does not install or patch a mod into a game. Exported projects should be tested with the exact engine/version they target.
 
-## Limitations
+## Mobile and storage
 
-This is an early editor, not the official FNF engine. The vertical chart and playtest are simplified previews; exact engine timing, note types, events, BPM changes, assets and judgement behavior are not fully reproduced. Custom note graphics are not exported as in-game assets. The starter ZIP must be checked against the exact V-Slice/Polymod version. Audio playback depends on the browser being able to decode the chosen file. Project data is saved in browser storage on that device, so export backups regularly.
+- Import/export runs in the browser on the device.
+- ZIP reading and writing use the bundled JSZip library; the library is included locally for offline use.
+- Large projects may exceed available browser memory, especially on phones. Export a backup before experimenting and keep the original archive.
+- Imported data is held in the current page session. Closing or reloading the page can discard edits; export your edited ZIP before leaving.
+- Folder import depends on browser support for directory file selection. ZIP import is the recommended route.
 
+## Current limitations
 
-## Official FNF charting sprites
-The editor now loads the actual note spritesheet (assets/notes.png) and receptor/strumline spritesheet (assets/noteStrumline.png) with their atlas XML metadata. The original hold-assets sheet is included at assets/NOTE_hold_assets.png. These are sourced from FunkinCrew/funkin.assets and are used for Friday Night Funkin' chart editing.
+This is the first multi-engine workspace foundation, not a complete visual editor for every engine feature. Arbitrary text/JSON/script files are editable, and common assets can be previewed, but specialized character, stage, animation, dialogue, atlas, event and engine-specific chart editors are not yet implemented. Scripts are edited as source text; they are not executed in the browser. Unknown/binary files are preserved as-is in exports.
 
-Opening disclaimer: Not affiliated with Newgrounds or the Friday Night Funkin' team.
+The project explorer does not guarantee that an imported mod will run. Keep engine-specific structure and metadata intact, and validate exported mods in the matching FNF engine.
 
+## Assets and disclaimer
 
-Official hold-note assets: `assets/NOTE_hold_assets.png` is the sustain-note sprite sheet. Direction-specific hold-cover animation sheets and their XML atlases are included as `holdCoverBlue`, `holdCoverGreen`, `holdCoverPurple`, and `holdCoverRed`. Direction mapping follows the official Funkin' note style: down=blue, up=green, left=purple, right=red.
+The editor includes FNF visual assets for use in this FNF modding workspace. Opening disclaimer: **Not affiliated with Newgrounds or the Friday Night Funkin' team.**
+
+JSZip is bundled under its MIT license; see `assets/JSZIP-LICENSE.txt`.
